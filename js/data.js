@@ -19,6 +19,31 @@ const CAMPAIGN_DATA = {
     engagedUsers: 4584,
     signups: 2549,
     weeklySiteSignups: 3921,
+    pageViews: {
+      total: 1148895,
+      bySource: {
+        'google': 919568,
+        '(direct)': 96445,
+        'yektanet': 44472,
+        'sms': 23293,
+        'khabaronline': 11234,
+        'chavosh': 9917,
+        'tgju': 9704,
+        'tapsell_web': 9352,
+        'sabavision': 5788,
+        'social': 4923,
+        'tgju.org': 2144,
+        'bale': 1571,
+        'webpush': 1345,
+        'offerto.ir': 1222,
+        'instageram': 823,
+        'khabaronline.ir': 745,
+        'zarebin': 662,
+        'localhost': 388,
+        'instagram': 375,
+        'rubika': 344,
+      }
+    },
     completedPurchases: {
       total: 43,
       bySource: {

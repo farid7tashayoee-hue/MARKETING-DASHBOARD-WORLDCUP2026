@@ -362,7 +362,11 @@ window.openBlackFridayReport = function(campaignId = '') {
   const shownPurchaseTotal = Object.values(purchasesBySource).reduce((sum, count) => sum + count, 0);
   $id('black-friday-completed-purchases').textContent =
     `کل خرید تکمیل‌شده طبق گزارش ${smsNumber.format(purchaseTotal)} | جمع سورس‌های نمودار ${smsNumber.format(shownPurchaseTotal)}`;
-  for (const [metric, counts] of [['addToCart', cartBySource], ['completedPurchases', purchasesBySource]]) {
+  const { total: pageViewTotal, bySource: pageViewsBySource } = blackFriday.pageViews;
+  const shownPageViewTotal = Object.values(pageViewsBySource).reduce((sum, count) => sum + count, 0);
+  $id('black-friday-page-views').textContent =
+    `کل مشاهدهٔ صفحه طبق گزارش ${smsNumber.format(pageViewTotal)} | جمع سورس‌های نمودار ${smsNumber.format(shownPageViewTotal)}`;
+  for (const [metric, counts] of [['addToCart', cartBySource], ['completedPurchases', purchasesBySource], ['pageViews', pageViewsBySource]]) {
     for (const [source, count] of Object.entries(counts)) {
       const matchingRows = mergedSources.filter(row => row.source.toLowerCase() === source);
       const sourceRow = matchingRows.find(row => row.channel == null) ?? (matchingRows.length === 1 ? matchingRows[0] : null);
@@ -371,7 +375,7 @@ window.openBlackFridayReport = function(campaignId = '') {
     }
   }
   $id('black-friday-source-traffic').innerHTML = mergedSources.map(
-    ({ source, channel, sessions, uniqueVisitors, backendCount, signupEvents, weeklySignups, addToCart, completedPurchases }) => `
+    ({ source, channel, sessions, uniqueVisitors, backendCount, signupEvents, weeklySignups, addToCart, completedPurchases, pageViews }) => `
       <tr>
         <th scope="row"><bdi dir="ltr">${source}</bdi></th>
         <td>${channel ?? '—'}</td>
@@ -382,6 +386,7 @@ window.openBlackFridayReport = function(campaignId = '') {
         <td>${formatTrafficCount(weeklySignups)}</td>
         <td>${formatTrafficCount(addToCart)}</td>
         <td>${formatTrafficCount(completedPurchases)}</td>
+        <td>${formatTrafficCount(pageViews)}</td>
       </tr>
     `
   ).join('');
