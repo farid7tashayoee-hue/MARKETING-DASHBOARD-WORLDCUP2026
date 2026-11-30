@@ -19,6 +19,21 @@ const CAMPAIGN_DATA = {
     engagedUsers: 4584,
     signups: 2549,
     weeklySiteSignups: 3921,
+    landingUtmEvents: {
+      total: 71703,
+      sources: [
+        { source: 'sms', count: 25621 },
+        { source: 'yektanet', count: 22370 },
+        { source: 'tgju', count: 8333 },
+        { source: 'khabaronline', count: 8217 },
+        { source: 'Sabavision', count: 4615 },
+        { source: 'social', count: 1167 },
+        { source: 'instageram', count: 907 },
+        { source: 'webpush', count: 396 },
+        { source: 'socialmedia', count: 59 },
+        { source: 'exiraz', count: 18 },
+      ]
+    },
     siteTrafficNov22To30: {
       channelNames: ["جستجوی ارگانیک","ارجاع از سایت","مستقیم","تبلیغات جستجو (Ads)","شبکه اجتماعی"],
       channelCounts: [[548194, 92887], [74821, 57566], [46152, 19983], [13698, 8337], [252, 153]],
