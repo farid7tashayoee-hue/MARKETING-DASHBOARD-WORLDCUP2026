@@ -297,7 +297,7 @@ window.openBlackFridayReport = function(campaignId = '') {
     ['نمایش یکتا', reach.uniqueImpressions],
     ['ثبت‌نام', reach.signups],
     ['هزینه کل (تومان)', reach.costToman],
-    ['هزینه هر ثبت‌نام (تومان)', reach.signups ? Math.round(reach.costToman / reach.signups) : null]
+    ['هزینه هر ثبت‌نام (تومان)<br><bdi dir="ltr">Cost per Registration (CPR)</bdi>', reach.signups ? Math.round(reach.costToman / reach.signups) : null]
   ];
   $id('black-friday-reach-pages').innerHTML = reachMetrics.map(([label, value]) => `
     <div class="kpi-card">
@@ -325,7 +325,7 @@ window.openBlackFridayReport = function(campaignId = '') {
     ['سشن', ads.sessions],
     ['ثبت‌نام', ads.signups],
     ['هزینه کل (تومان)', ads.costToman],
-    ['هزینه هر ثبت‌نام (تومان)', ads.signups ? Math.round(ads.costToman / ads.signups) : null]
+    ['هزینه هر ثبت‌نام (تومان)<br><bdi dir="ltr">Cost per Registration (CPR)</bdi>', ads.signups ? Math.round(ads.costToman / ads.signups) : null]
   ];
   $id('black-friday-tapsell-ads').innerHTML = adsMetrics.map(([label, value]) => `
     <div class="kpi-card">
@@ -403,15 +403,15 @@ function renderBlackFridayYektanet(campaigns, balanceToman) {
   ).join('');
   $id('black-friday-yektanet-total').innerHTML = row('مجموع', totals);
   const metrics = [
-    ['هزینه هر سشن', costPer(totals.cost, totals.sessions)],
-    ['هزینه هر رخداد سشن لندینگ', costPer(totals.cost, totals.landingSessions)],
-    ['هزینه هر لید موفق', costPer(totals.cost, totals.leads)],
+    ['هزینه هر سشن', costPer(totals.cost, totals.sessions), 'Cost per Session (CPS)'],
+    ['هزینه هر رخداد سشن لندینگ', costPer(totals.cost, totals.landingSessions), 'Cost per Landing Session'],
+    ['هزینه هر لید موفق', costPer(totals.cost, totals.leads), 'Cost per Lead (CPL)'],
     ['موجودی پنل یکتانت طبق تصویر', number.format(balanceToman)]
   ];
-  $id('black-friday-yektanet-costs').innerHTML = metrics.map(([label, value]) => `
+  $id('black-friday-yektanet-costs').innerHTML = metrics.map(([label, value, englishLabel]) => `
     <div class="kpi-card">
       <div class="kpi-val">${value}</div>
-      <div class="kpi-lbl">${label} (تومان)</div>
+      <div class="kpi-lbl">${label} (تومان)${englishLabel ? `<br><bdi dir="ltr">${englishLabel}</bdi>` : ''}</div>
     </div>
   `).join('');
 }
