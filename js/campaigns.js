@@ -354,8 +354,18 @@ window.openBlackFridayReport = function(campaignId = '') {
   for (const [source, weeklySignups] of weeklyBySource) {
     mergedSources.push({ source, weeklySignups });
   }
+  const { total: cartTotal, bySource: cartBySource } = blackFriday.addToCart;
+  const shownCartTotal = Object.values(cartBySource).reduce((sum, count) => sum + count, 0);
+  $id('black-friday-add-to-cart').textContent =
+    `کل افزودن به سبد طبق گزارش ${smsNumber.format(cartTotal)} | جمع سورس‌های نمودار ${smsNumber.format(shownCartTotal)}`;
+  for (const [source, addToCart] of Object.entries(cartBySource)) {
+    const matchingRows = mergedSources.filter(row => row.source.toLowerCase() === source);
+    const sourceRow = matchingRows.find(row => row.channel == null) ?? (matchingRows.length === 1 ? matchingRows[0] : null);
+    if (sourceRow) sourceRow.addToCart = addToCart;
+    else mergedSources.push({ source, addToCart });
+  }
   $id('black-friday-source-traffic').innerHTML = mergedSources.map(
-    ({ source, channel, sessions, uniqueVisitors, backendCount, signupEvents, weeklySignups }) => `
+    ({ source, channel, sessions, uniqueVisitors, backendCount, signupEvents, weeklySignups, addToCart }) => `
       <tr>
         <th scope="row"><bdi dir="ltr">${source}</bdi></th>
         <td>${channel ?? '—'}</td>
@@ -364,6 +374,7 @@ window.openBlackFridayReport = function(campaignId = '') {
         <td>${formatTrafficCount(backendCount)}</td>
         <td>${formatTrafficCount(signupEvents)}</td>
         <td>${formatTrafficCount(weeklySignups)}</td>
+        <td>${formatTrafficCount(addToCart)}</td>
       </tr>
     `
   ).join('');
