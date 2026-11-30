@@ -235,7 +235,7 @@ window.openBlackFridayReport = function(campaignId = '') {
   $id('black-friday-dates').textContent = campaignDates;
   $id('black-friday-engaged-users').textContent = fmt(engagedUsers);
   $id('black-friday-signups').textContent = fmt(signups);
-  $id('black-friday-outside-landing-signups').textContent = new Intl.NumberFormat('fa-IR').format(blackFriday.signupsOutsideLanding);
+  $id('black-friday-weekly-site-signups').textContent = new Intl.NumberFormat('fa-IR').format(blackFriday.weeklySiteSignups);
   $id('black-friday-note').textContent = note;
   $id('black-friday-kpis').innerHTML = metrics.map(([label, value]) => `
     <div class="kpi-card">
@@ -337,16 +337,25 @@ window.openBlackFridayReport = function(campaignId = '') {
   const backendBySource = new Map(sources.map(({ source, count }) => [
     source.toLowerCase(), { source, backendCount: count, signupEvents: signupEventsBySource[source] ?? 0 }
   ]));
+  const weeklyBySource = new Map(Object.entries(blackFriday.weeklySiteSignupsBySource));
   const mergedSources = trafficSources.map(traffic => {
     const key = traffic.source.toLowerCase();
     if (trafficSources.filter(row => row.source.toLowerCase() === key).length > 1) return traffic;
     const backend = backendBySource.get(key);
     backendBySource.delete(key);
-    return { ...backend, ...traffic };
+    const weeklySignups = weeklyBySource.get(key);
+    weeklyBySource.delete(key);
+    return { ...backend, ...traffic, weeklySignups };
   });
-  mergedSources.push(...backendBySource.values());
+  for (const [key, backend] of backendBySource) {
+    mergedSources.push({ ...backend, weeklySignups: weeklyBySource.get(key) });
+    weeklyBySource.delete(key);
+  }
+  for (const [source, weeklySignups] of weeklyBySource) {
+    mergedSources.push({ source, weeklySignups });
+  }
   $id('black-friday-source-traffic').innerHTML = mergedSources.map(
-    ({ source, channel, sessions, uniqueVisitors, backendCount, signupEvents }) => `
+    ({ source, channel, sessions, uniqueVisitors, backendCount, signupEvents, weeklySignups }) => `
       <tr>
         <th scope="row"><bdi dir="ltr">${source}</bdi></th>
         <td>${channel ?? '—'}</td>
@@ -354,6 +363,7 @@ window.openBlackFridayReport = function(campaignId = '') {
         <td>${formatTrafficCount(uniqueVisitors)}</td>
         <td>${formatTrafficCount(backendCount)}</td>
         <td>${formatTrafficCount(signupEvents)}</td>
+        <td>${formatTrafficCount(weeklySignups)}</td>
       </tr>
     `
   ).join('');
