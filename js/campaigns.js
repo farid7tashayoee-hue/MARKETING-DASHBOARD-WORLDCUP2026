@@ -311,9 +311,6 @@ window.openBlackFridayReport = function(campaignId = '') {
     `مجموع اعلام‌شده ${smsNumber.format(reportedTotal)} | جمع ردیف‌های فایل ${smsNumber.format(rowTotal)} | اختلاف ${smsNumber.format(reportedTotal - rowTotal)}`;
   $id('black-friday-backend-signups').textContent =
     `مجموع رویدادهای ثبت‌نام در خروجی بک‌اند ${smsNumber.format(reportedSignupEvents)}`;
-  $id('black-friday-backend-sources').innerHTML = sources.map(({ source, count }) => `
-    <tr><th scope="row"><bdi dir="ltr">${source}</bdi></th><td>${smsNumber.format(count)}</td><td>${smsNumber.format(signupEventsBySource[source] ?? 0)}</td></tr>
-  `).join('');
   const { channels, total } = blackFriday.channelTraffic;
   const trafficRow = ({ name, sessions, uniqueVisitors }) => `
     <tr><th scope="row">${name}</th><td>${smsNumber.format(sessions)}</td><td>${smsNumber.format(uniqueVisitors)}</td></tr>
@@ -336,13 +333,27 @@ window.openBlackFridayReport = function(campaignId = '') {
       <div class="kpi-lbl">${label}</div>
     </div>
   `).join('');
-  $id('black-friday-source-traffic').innerHTML = blackFriday.channelTraffic.sources.map(
-    ({ source, channel, sessions, uniqueVisitors }) => `
+  const trafficSources = blackFriday.channelTraffic.sources;
+  const backendBySource = new Map(sources.map(({ source, count }) => [
+    source.toLowerCase(), { source, backendCount: count, signupEvents: signupEventsBySource[source] ?? 0 }
+  ]));
+  const mergedSources = trafficSources.map(traffic => {
+    const key = traffic.source.toLowerCase();
+    if (trafficSources.filter(row => row.source.toLowerCase() === key).length > 1) return traffic;
+    const backend = backendBySource.get(key);
+    backendBySource.delete(key);
+    return { ...backend, ...traffic };
+  });
+  mergedSources.push(...backendBySource.values());
+  $id('black-friday-source-traffic').innerHTML = mergedSources.map(
+    ({ source, channel, sessions, uniqueVisitors, backendCount, signupEvents }) => `
       <tr>
         <th scope="row"><bdi dir="ltr">${source}</bdi></th>
         <td>${channel ?? '—'}</td>
         <td>${formatTrafficCount(sessions)}</td>
         <td>${formatTrafficCount(uniqueVisitors)}</td>
+        <td>${formatTrafficCount(backendCount)}</td>
+        <td>${formatTrafficCount(signupEvents)}</td>
       </tr>
     `
   ).join('');
