@@ -240,7 +240,7 @@ body {
 .detail-actions { display:flex; gap:10px; flex-wrap:wrap; }
 
 /* KPI Cards */
-#kpi-cards, #game-cards {
+#kpi-cards, #game-cards, .report-kpis {
   display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:14px;
   margin-bottom:24px;
 }

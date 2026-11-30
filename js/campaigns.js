@@ -217,6 +217,192 @@ function showView(v) {
   state.view = v;
   $id('view-list').style.display   = v === 'list'   ? '' : 'none';
   $id('view-detail').style.display = v === 'detail' ? '' : 'none';
+  $id('view-black-friday').hidden = v !== 'black-friday';
+}
+
+window.openBlackFridayReport = function() {
+  const { blackFriday, monthlyRoutine } = window.CAMPAIGN_DATA;
+  const { campaignDates, engagedUsers, signups, previousMau, dashboardMau, sales, yektanet, yektanetBalanceToman, najvaSms, note } = blackFriday;
+  const change = dashboardMau - previousMau;
+  const rate = new Intl.NumberFormat('fa-IR', { style: 'percent', maximumFractionDigits: 1 });
+  const metrics = [
+    ['MAU ماه قبل', fmt(previousMau)],
+    ['MAU نمایش‌داده‌شده در داشبورد', fmt(dashboardMau)],
+    ['اختلاف تعداد کاربران', fmt(change)],
+    ['درصد تغییر نسبت به ماه قبل', rate.format(change / previousMau)]
+  ];
+  $id('campaign-selector').value = '';
+  $id('black-friday-dates').textContent = campaignDates;
+  $id('black-friday-engaged-users').textContent = fmt(engagedUsers);
+  $id('black-friday-signups').textContent = fmt(signups);
+  $id('black-friday-outside-landing-signups').textContent = new Intl.NumberFormat('fa-IR').format(blackFriday.signupsOutsideLanding);
+  $id('black-friday-note').textContent = note;
+  $id('black-friday-kpis').innerHTML = metrics.map(([label, value]) => `
+    <div class="kpi-card">
+      <div class="kpi-val">${value}</div>
+      <div class="kpi-lbl">${label}</div>
+    </div>
+  `).join('');
+  const salesRate = new Intl.NumberFormat('fa-IR', {
+    style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero'
+  });
+  const { offline, online } = sales;
+  const salesRows = [
+    ['آفلاین', offline],
+    ['آنلاین', online],
+    ['مجموع', { current: offline.current + online.current, previous: offline.previous + online.previous }]
+  ];
+  $id('black-friday-sales').innerHTML = salesRows.map(([label, { previous, current }]) => `
+    <tr>
+      <th scope="row">${label}</th>
+      <td>${fmt(previous)}</td>
+      <td>${fmt(current)}</td>
+      <td>${previous ? salesRate.format((current - previous) / previous) : '—'}</td>
+    </tr>
+  `).join('');
+  renderBlackFridayYektanet(yektanet, yektanetBalanceToman);
+  renderBlackFridayNajva(najvaSms, monthlyRoutine.najva.balanceToman);
+  const { reachedCarrier, delivered, notReachedPhone, blacklisted, budgetToman, spentToman } = blackFriday.tapsellSms;
+  const smsStatuses = [
+    ['رسیده به مخابرات', reachedCarrier],
+    ['تحویل‌شده', delivered],
+    ['نرسیده به گوشی', notReachedPhone],
+    ['لیست سیاه', blacklisted],
+    ['بودجه پیامک (تومان)', budgetToman],
+    ['هزینه پیامک (تومان)', spentToman],
+    ['مانده بودجه پیامک (تومان)', budgetToman - spentToman]
+  ];
+  const smsNumber = new Intl.NumberFormat('fa-IR');
+  $id('black-friday-sms-performance').innerHTML = blackFriday.smsPerformance.map(
+    ({ provider, audience, sessions, signups, costToman }) => `
+      <tr>
+        <th scope="row">${provider}</th>
+        <td>${audience}</td>
+        <td>${smsNumber.format(sessions)}</td>
+        <td>${smsNumber.format(signups)}</td>
+        <td>${smsNumber.format(costToman)}</td>
+        <td>${signups ? smsNumber.format(Math.round(costToman / signups)) : '—'}</td>
+      </tr>
+    `
+  ).join('');
+  $id('black-friday-tapsell-sms').innerHTML = smsStatuses.map(([label, count]) => `
+    <div class="kpi-card">
+      <div class="kpi-val">${smsNumber.format(count)}</div>
+      <div class="kpi-lbl">${label}</div>
+    </div>
+  `).join('');
+  const reach = blackFriday.reachPages;
+  const reachMetrics = [
+    ['تعداد پیج‌ها', reach.pages],
+    ['نمایش یکتا', reach.uniqueImpressions],
+    ['ثبت‌نام', reach.signups],
+    ['هزینه کل (تومان)', reach.costToman],
+    ['هزینه هر ثبت‌نام (تومان)', reach.signups ? Math.round(reach.costToman / reach.signups) : null]
+  ];
+  $id('black-friday-reach-pages').innerHTML = reachMetrics.map(([label, value]) => `
+    <div class="kpi-card">
+      <div class="kpi-val">${value == null ? '—' : smsNumber.format(value)}</div>
+      <div class="kpi-lbl">${label}</div>
+    </div>
+  `).join('');
+  const { reportedTotal, reportedSignupEvents, signupEventsBySource, sources } = blackFriday.backendAttribution;
+  const rowTotal = sources.reduce((total, entry) => total + entry.count, 0);
+  $id('black-friday-backend-summary').textContent =
+    `مجموع اعلام‌شده ${smsNumber.format(reportedTotal)} | جمع ردیف‌های فایل ${smsNumber.format(rowTotal)} | اختلاف ${smsNumber.format(reportedTotal - rowTotal)}`;
+  $id('black-friday-backend-signups').textContent =
+    `مجموع رویدادهای ثبت‌نام در خروجی بک‌اند ${smsNumber.format(reportedSignupEvents)}`;
+  $id('black-friday-backend-sources').innerHTML = sources.map(({ source, count }) => `
+    <tr><th scope="row"><bdi dir="ltr">${source}</bdi></th><td>${smsNumber.format(count)}</td><td>${smsNumber.format(signupEventsBySource[source] ?? 0)}</td></tr>
+  `).join('');
+  const { channels, total } = blackFriday.channelTraffic;
+  const trafficRow = ({ name, sessions, uniqueVisitors }) => `
+    <tr><th scope="row">${name}</th><td>${smsNumber.format(sessions)}</td><td>${smsNumber.format(uniqueVisitors)}</td></tr>
+  `;
+  $id('black-friday-channel-traffic').innerHTML = channels.map(trafficRow).join('');
+  $id('black-friday-channel-total').innerHTML = trafficRow(total);
+  const formatTrafficCount = count => count == null ? '—' : smsNumber.format(count);
+  const ads = blackFriday.tapsellAds;
+  const adsMetrics = [
+    ['نمایش', ads.impressions],
+    ['کلیک', ads.clicks],
+    ['سشن', ads.sessions],
+    ['ثبت‌نام', ads.signups],
+    ['هزینه کل (تومان)', ads.costToman],
+    ['هزینه هر ثبت‌نام (تومان)', ads.signups ? Math.round(ads.costToman / ads.signups) : null]
+  ];
+  $id('black-friday-tapsell-ads').innerHTML = adsMetrics.map(([label, value]) => `
+    <div class="kpi-card">
+      <div class="kpi-val">${formatTrafficCount(value)}</div>
+      <div class="kpi-lbl">${label}</div>
+    </div>
+  `).join('');
+  $id('black-friday-source-traffic').innerHTML = blackFriday.channelTraffic.sources.map(
+    ({ source, channel, sessions, uniqueVisitors }) => `
+      <tr>
+        <th scope="row"><bdi dir="ltr">${source}</bdi></th>
+        <td>${channel ?? '—'}</td>
+        <td>${formatTrafficCount(sessions)}</td>
+        <td>${formatTrafficCount(uniqueVisitors)}</td>
+      </tr>
+    `
+  ).join('');
+  showView('black-friday');
+};
+
+function renderBlackFridayNajva(messages, balanceToman) {
+  const number = new Intl.NumberFormat('fa-IR');
+  $id('black-friday-najva-balance').textContent = number.format(balanceToman);
+  const percent = new Intl.NumberFormat('fa-IR', {
+    style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+  const row = ({ name, dateTime, sent, delivered, clicks, ctr, cost }) => `
+    <tr>
+      <th scope="row">${name}</th>
+      <td>${dateTime}</td>
+      <td>${number.format(sent)}</td>
+      <td>${number.format(delivered)}</td>
+      <td>${number.format(clicks)}</td>
+      <td>${ctr == null ? '—' : percent.format(ctr / 100)}</td>
+      <td>${number.format(cost)}</td>
+    </tr>
+  `;
+  const totals = Object.fromEntries(['sent', 'delivered', 'clicks', 'cost'].map(key => [
+    key, messages.reduce((sum, message) => sum + message[key], 0)
+  ]));
+  $id('black-friday-najva-rows').innerHTML = messages.map(row).join('');
+  $id('black-friday-najva-total').innerHTML = row({ name: 'مجموع', dateTime: '—', ...totals });
+}
+
+function renderBlackFridayYektanet(campaigns, balanceToman) {
+  const columns = ['cost', 'impressions', 'clicks', 'sessions', 'landingSessions', 'leads'];
+  const totals = Object.fromEntries(columns.map(key => [
+    key, campaigns.reduce((sum, campaign) => sum + campaign[key], 0)
+  ]));
+  const number = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 0 });
+  const costPer = (cost, count) => count ? number.format(cost / count) : '—';
+  const row = (label, campaign) => `
+    <tr>
+      <th scope="row">${label}</th>
+      ${columns.map(key => `<td>${number.format(campaign[key])}</td>`).join('')}
+      <td>${costPer(campaign.cost, campaign.leads)}</td>
+    </tr>
+  `;
+  $id('black-friday-yektanet-rows').innerHTML = campaigns.map(campaign =>
+    row(`${campaign.name}<br><bdi dir="ltr">${campaign.code}</bdi>`, campaign)
+  ).join('');
+  $id('black-friday-yektanet-total').innerHTML = row('مجموع', totals);
+  const metrics = [
+    ['هزینه هر سشن', costPer(totals.cost, totals.sessions)],
+    ['هزینه هر رخداد سشن لندینگ', costPer(totals.cost, totals.landingSessions)],
+    ['هزینه هر لید موفق', costPer(totals.cost, totals.leads)],
+    ['موجودی پنل یکتانت طبق تصویر', number.format(balanceToman)]
+  ];
+  $id('black-friday-yektanet-costs').innerHTML = metrics.map(([label, value]) => `
+    <div class="kpi-card">
+      <div class="kpi-val">${value}</div>
+      <div class="kpi-lbl">${label} (تومان)</div>
+    </div>
+  `).join('');
 }
 
 function switchTab(name) {
@@ -324,6 +510,15 @@ function routineMonthInfo(date) {
   const month = parts.find(p => p.type === 'month').value;
   return { key:year + '-' + month.padStart(2, '0'), label:new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year:'numeric', month:'long', timeZone:'Asia/Tehran' }).format(value) };
 }
+function routineChannelBalance(channel) {
+  const label = [channel.label, channel.source, channel.platform].join(' ').toLowerCase();
+  const data = window.CAMPAIGN_DATA;
+  if (/نجوا|\bnajva\b/.test(label)) return data.monthlyRoutine.najva.balanceToman;
+  if (/تپ[\s‌-]*سل|\btapsell\b/.test(label)) return data.monthlyRoutine.tapsellBalanceToman;
+  if (/صبا[\s‌-]*ویژن|sabavision/.test(label.replaceAll('ي', 'ی'))) return data.monthlyRoutine.sabavision.currentCreditToman;
+  if (/یکتانت|\byektanet\b/.test(label.replaceAll('ي', 'ی'))) return data.blackFriday.yektanetBalanceToman;
+  return null;
+}
 window.setRoutineMonth = function(value) { routineMonth = value; renderChannelTable(); };
 function renderChannelTable() {
   const routine = state.active && state.active.slug === 'monthly-ops';
@@ -340,6 +535,9 @@ function renderChannelTable() {
     visible = state.channels.filter(ch => routineMonth === 'all' || routineMonthInfo(ch.start_date).key === routineMonth);
     const total = visible.reduce((n, ch) => n + (Number(ch.spend_toman) || 0), 0);
     $id('routine-month-summary').textContent = `تعداد ردیف: ${fmt(visible.length)} | جمع هزینه کانال‌ها و پرداخت‌های ثبت‌شده: ${fmt(total)} تومان`;
+    const { label, monthlyViews, costPerViewToman, currentCreditToman } = window.CAMPAIGN_DATA.monthlyRoutine.sabavision;
+    const number = new Intl.NumberFormat('fa-IR');
+    $id('routine-sabavision-summary').textContent = `${label} | ${number.format(monthlyViews)} نمایش ماهانه | هزینه ماهانه ${number.format(monthlyViews * costPerViewToman)} تومان | مانده ${number.format(currentCreditToman)} تومان`;
   }
   const sorted = [...visible].sort((a, b) => {
     if (routine) {
@@ -364,6 +562,7 @@ function renderChannelTable() {
         previousMonth = month.key;
       }
       const conv = pct(ch.signups || 0, ch.sessions || 0);
+      const reportedBalance = routine ? routineChannelBalance(ch) : null;
       const remaining = (ch.budget_toman != null) ? ch.budget_toman - (ch.spend_toman || 0) : null;
       return heading + `<tr>
         <td class="td-label">${ch.label || ch.source} <span class="ch-platform-badge">${platformLbl(ch.platform)}</span></td>
@@ -377,7 +576,7 @@ function renderChannelTable() {
         <td>${fmt(ch.purchases)}</td>
         <td>${conv ? toFa(conv) + '٪' : '—'}</td>
         <td>${ch.spend_toman ? fmtMoney(ch.spend_toman) : '—'}</td>
-        <td>${remaining != null ? fmtMoney(remaining) : '—'}</td>
+        <td>${reportedBalance != null ? new Intl.NumberFormat('fa-IR').format(reportedBalance) + ' تومان' : remaining != null ? fmtMoney(remaining) : '—'}</td>
         <td>${ch.start_date || ch.end_date ? `${ch.start_date || '؟'} تا ${ch.end_date || '؟'}` : '—'}</td>
         <td>${ch._seeded ? '' : `<button class="btn-del" onclick="delChannel('${ch.id}')">حذف</button>`}</td>
       </tr>`;

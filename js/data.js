@@ -14,6 +14,169 @@
 
 const CAMPAIGN_DATA = {
 
+  blackFriday: {
+    campaignDates: "۱ تا ۷ آذر ۱۴۰۵",
+    engagedUsers: 4584,
+    signups: 2549,
+    signupsOutsideLanding: 3921,
+    smsPerformance: [
+      { provider: 'تپسل', audience: 'علاقه‌مندان به بازارهای مالی و طلا', sessions: 238, signups: 98, costToman: 35000000 },
+      { provider: 'نجوا', audience: 'مناطق ۱ تا ۳ و ۵ تهران', sessions: 780, signups: 116, costToman: 146227000 }
+    ],
+    tapsellAds: {
+      impressions: null,
+      clicks: 17400,
+      sessions: 4900,
+      signups: 49,
+      costToman: 53759000
+    },
+    channelTraffic: {
+      sources: [
+        { source: 'google', channel: 'جستجوی ارگانیک', sessions: 543815, uniqueVisitors: 92361 },
+        { source: '(direct)', channel: 'مستقیم', sessions: 45734, uniqueVisitors: 19786 },
+        { source: 'yektanet', channel: 'ارجاع از سایت', sessions: 31575, uniqueVisitors: 23380 },
+        { source: 'google', channel: 'تبلیغات جستجو (Ads)', sessions: 13675, uniqueVisitors: 8330 },
+        { source: 'tgju', channel: 'ارجاع از سایت', sessions: 7993, uniqueVisitors: 7106 },
+        { source: 'khabaronline', channel: 'ارجاع از سایت', sessions: 7718, uniqueVisitors: 6940 },
+        { source: 'sms', channel: 'ارجاع از سایت', sessions: 7675, uniqueVisitors: 3617 },
+        { source: 'tapsell_web', channel: 'ارجاع از سایت', sessions: 7314, uniqueVisitors: 6654 },
+        { source: 'sabavision', channel: 'ارجاع از سایت', sessions: 4887, uniqueVisitors: 4585 },
+        { source: 'chavosh', channel: 'ارجاع از سایت', sessions: 2103, uniqueVisitors: 1967 },
+        { source: 'social', channel: 'ارجاع از سایت', sessions: 1573, uniqueVisitors: 1416 },
+        { source: 'bale', channel: 'ارجاع از سایت', sessions: 611, uniqueVisitors: 191 },
+        { source: 'zarebin', channel: 'جستجوی ارگانیک', sessions: 456, uniqueVisitors: 208 },
+        { source: 'webpush', channel: 'ارجاع از سایت', sessions: 422, uniqueVisitors: 120 },
+        { source: 'instageram', channel: 'ارجاع از سایت', sessions: 409, uniqueVisitors: 382 },
+        { source: 'tgju.org', channel: 'ارجاع از سایت', sessions: 396, uniqueVisitors: 267 },
+        { source: 'rubika', channel: 'ارجاع از سایت', sessions: 171, uniqueVisitors: 102 },
+        { source: 'offerto.ir', channel: 'ارجاع از سایت', sessions: 148, uniqueVisitors: 128 },
+        { source: 'instagram', channel: 'شبکه اجتماعی', sessions: 101, uniqueVisitors: 91 },
+        { source: 'telegram', channel: 'شبکه اجتماعی', sessions: 81, uniqueVisitors: 13 },
+        { source: 'khabaronline.ir', channel: 'ارجاع از سایت', sessions: 76, uniqueVisitors: 52 },
+        { source: 'yahoo', channel: 'جستجوی ارگانیک', sessions: 64, uniqueVisitors: 8 },
+        { source: 'socialmedia', channel: 'ارجاع از سایت', sessions: 60, uniqueVisitors: 58 },
+        { source: 'musicdel.ir', channel: null, sessions: null, uniqueVisitors: null },
+      ],
+      channels: [
+        { name: 'جستجوی ارگانیک', sessions: 544404, uniqueVisitors: 92620 },
+        { name: 'ارجاع از سایت', sessions: 74197, uniqueVisitors: 57066 },
+        { name: 'مستقیم', sessions: 45734, uniqueVisitors: 19786 },
+        { name: 'تبلیغات جستجو', sessions: 13681, uniqueVisitors: 8336 },
+        { name: 'شبکه اجتماعی', sessions: 251, uniqueVisitors: 152 }
+      ],
+      total: { name: 'مجموع گزارش', sessions: 678267, uniqueVisitors: 176144 }
+    },
+    backendAttribution: {
+      reportedTotal: 70413,
+      reportedSignupEvents: 1492,
+      signupEventsBySource: {
+        'yektanet': 551,
+        'social': 444,
+        'sms': 350,
+        'instageram': 83,
+        'tgju': 26,
+        'Sabavision': 19,
+        'khabaronline': 17,
+        'webpush': 2,
+      },
+      sources: [
+        { source: 'sms', count: 25284 },
+        { source: 'yektanet', count: 21919 },
+        { source: 'khabaronline', count: 8207 },
+        { source: 'tgju', count: 7811 },
+        { source: 'Sabavision', count: 4607 },
+        { source: 'social', count: 1236 },
+        { source: 'instageram', count: 907 },
+        { source: 'webpush', count: 357 },
+        { source: 'socialmedia', count: 59 },
+        { source: 'exiraz', count: 18 },
+      ]
+    },
+    reachPages: {
+      pages: 88,
+      uniqueImpressions: 1100000,
+      signups: 83,
+      costToman: 95667000
+    },
+    tapsellSms: {
+      budgetToman: 35000000,
+      spentToman: 35000000,
+      reachedCarrier: 3970,
+      delivered: 94726,
+      notReachedPhone: 568,
+      blacklisted: 736
+    },
+    najvaSms: [
+      { name: "اکسیراز پارت اول", dateTime: "۱۴۰۵/۰۹/۰۲، ۱۶:۴۷", sent: 121706, delivered: 120789, clicks: 192, ctr: 0.20, cost: 48677600 },
+      { name: "اکسیراز پارت دوم", dateTime: "۱۴۰۵/۰۹/۰۴، ۱۹:۰۰", sent: 121987, delivered: 121590, clicks: 248, ctr: 0.26, cost: 48760000 },
+      { name: "اکسیراز پارت ۳ یک", dateTime: "۱۴۰۵/۰۹/۰۵، ۱۹:۰۰", sent: 60999, delivered: 59810, clicks: 199, ctr: 0.37, cost: 24397200 },
+      { name: "اکسیراز پارت ۳ دو", dateTime: "۱۴۰۵/۰۹/۰۶، ۱۰:۰۰", sent: 60990, delivered: 44475, clicks: 141, ctr: 0.35, cost: 24393200 }
+    ],
+    yektanetBalanceToman: 19458487,
+    yektanet: [
+      { name: "درون‌اپلیکیشنی رویداد تگ", code: "Inapp-winzy-bfriday1405", cost: 28600000, impressions: 5422, clicks: 761, sessions: 894, landingSessions: 889, leads: 557 },
+      { name: "درون‌اپلیکیشنی کلیکی", code: "Inapp-cpc-bfriday1405", cost: 26274500, impressions: 1937047, clicks: 7514, sessions: 7560, landingSessions: 7563, leads: 112 },
+      { name: "پویا ریتارگتینگ", code: "pooya_rtg-all-tom", cost: 21310143, impressions: 1124611, clicks: 4590, sessions: 4222, landingSessions: 2362, leads: 28 },
+      { name: "پویا محتوایی", code: "pouya-cont-bfriday1405", cost: 21140669, impressions: 826998, clicks: 2318, sessions: 1250, landingSessions: 1248, leads: 39 },
+      { name: "پوش سئو", code: "push_seo", cost: 19727500, impressions: 2885124, clicks: 4932, sessions: 4594, landingSessions: 3176, leads: 88 },
+      { name: "پویا خبری", code: "p-cont-news", cost: 11994824, impressions: 2642153, clicks: 1602, sessions: 808, landingSessions: 804, leads: 24 },
+      { name: "پوش بلک‌فرایدی", code: "push-bfriday1405", cost: 11940000, impressions: 1973253, clicks: 2985, sessions: 2681, landingSessions: 2610, leads: 65 },
+      { name: "ریتارگتینگ محصول", code: "product-rtg-all", cost: 5513285, impressions: 305908, clicks: 1220, sessions: 1317, landingSessions: 57, leads: 19 },
+      { name: "پویا ریتارگتینگ بلک‌فرایدی", code: "pouya-rtg-blackF", cost: 3373307, impressions: 30785, clicks: 264, sessions: 255, landingSessions: 256, leads: 3 },
+      { name: "پویا محتوایی", code: "p-cont-self-rmz", cost: 2737849, impressions: 131770, clicks: 233, sessions: 138, landingSessions: 136, leads: 14 },
+    ],
+    sales: {
+      offline: { current: 250, previous: 150 },
+      online: { current: 43, previous: 51 }
+    },
+    previousMau: 87779,
+    dashboardMau: 290280,
+    note: "بازهٔ نمایش‌داده‌شده در تصویر داشبورد تا ۸ آذر است. عدد MAU پایان ۷ آذر هنوز تأیید نشده و این مقایسه سهم کمپین از تغییر را مشخص نمی‌کند."
+  },
+
+  /* ---- گزارش صباویژن — روتین ماهانه ---- */
+  monthlyRoutine: {
+    tapsellBalanceToman: 331738541,
+    najva: {
+      label: "پیامک نجوا — بلک فرایدی",
+      recordedAt: "2026-11-23",
+      contractAmountToman: 160000000,
+      channel: "sms",
+      occasion: "بلک فرایدی",
+      balanceToman: 2479600,
+      paidToman: null,
+      paymentStatus: "unknown"
+    },
+    tgju: {
+      label: "بنر جدید TGJU — موبایل و دسکتاپ",
+      recordedAt: "2026-11-23",
+      contractAmountToman: 950000000,
+      paidToman: 475000000,
+      devices: ["mobile", "desktop"],
+      status: "not_started",
+      statusLabel: "هنوز اکران نشده"
+    },
+    khabaronline: {
+      label: "تمدید خبرآنلاین",
+      recordedAt: "2026-11-23",
+      contractAmountToman: 680000000,
+      paidToman: 340000000
+    },
+    chavosh: {
+      label: "قرارداد چاوش",
+      contractDate: "2026-11-22",
+      contractDateFa: "۱ آذر ۱۴۰۵",
+      contractAmountToman: 1000000000,
+      paidToman: 550000000
+    },
+    sabavision: {
+      label: "گزارش صباویژن",
+      currentCreditToman: 2477000000,
+      costPerViewToman: 220,
+      monthlyViews: 100000
+    }
+  },
+
   /* ---- اطلاعات کلی کمپین (نوار پیشرفت بالای صفحه) ---- */
   meta: {
     name: "لیگ ۲۴ عیار اکسیراز",
