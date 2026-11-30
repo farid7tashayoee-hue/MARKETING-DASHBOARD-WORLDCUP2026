@@ -220,7 +220,7 @@ function showView(v) {
   $id('view-black-friday').hidden = v !== 'black-friday';
 }
 
-window.openBlackFridayReport = function() {
+window.openBlackFridayReport = function(campaignId = '') {
   const { blackFriday, monthlyRoutine } = window.CAMPAIGN_DATA;
   const { campaignDates, engagedUsers, signups, previousMau, dashboardMau, sales, yektanet, yektanetBalanceToman, najvaSms, note } = blackFriday;
   const change = dashboardMau - previousMau;
@@ -231,7 +231,7 @@ window.openBlackFridayReport = function() {
     ['اختلاف تعداد کاربران', fmt(change)],
     ['درصد تغییر نسبت به ماه قبل', rate.format(change / previousMau)]
   ];
-  $id('campaign-selector').value = '';
+  $id('campaign-selector').value = campaignId;
   $id('black-friday-dates').textContent = campaignDates;
   $id('black-friday-engaged-users').textContent = fmt(engagedUsers);
   $id('black-friday-signups').textContent = fmt(signups);
@@ -449,6 +449,13 @@ function renderList() {
 window.selectCampaign = async function(id) {
   state.active = state.campaigns.find(c => c.id === id);
   if (!state.active) return;
+
+  const name = (state.active.name || '').replace(/[\s‌-]+/g, '');
+  const slug = state.active.slug || '';
+  if (/بلکفرایدی|بلکفرایدي|بلکفرایدای/.test(name) || /^(black[-_]?friday|bfriday)(?:[-_]?\d{4})?$/i.test(slug)) {
+    window.openBlackFridayReport(id);
+    return;
+  }
 
   $id('campaign-selector').value = id;
   $id('detail-title').textContent = state.active.name;
