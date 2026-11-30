@@ -388,7 +388,7 @@ function renderBlackFridayYektanet(campaigns, balanceToman) {
     </tr>
   `;
   $id('black-friday-yektanet-rows').innerHTML = campaigns.map(campaign =>
-    row(`${campaign.name}<br><bdi dir="ltr">${campaign.code}</bdi>`, campaign)
+    row(`${campaign.name}<br><bdi dir="ltr">${campaign.code}</bdi><br><span class="ch-platform-badge">یکتانت</span>`, campaign)
   ).join('');
   $id('black-friday-yektanet-total').innerHTML = row('مجموع', totals);
   const metrics = [
