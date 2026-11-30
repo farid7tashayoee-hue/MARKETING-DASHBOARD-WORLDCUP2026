@@ -34,6 +34,21 @@ const CAMPAIGN_DATA = {
         { source: 'exiraz', count: 18 },
       ]
     },
+    landingUtmSignupEvents: {
+      period: '۱ تا ۹ آذر ۱۴۰۵',
+      campaignFilter: 'bfriday',
+      total: 1493,
+      bySource: {
+        'yektanet': 551,
+        'social': 444,
+        'sms': 350,
+        'instageram': 83,
+        'tgju': 27,
+        'sabavision': 19,
+        'khabaronline': 17,
+        'webpush': 2,
+      }
+    },
     siteTrafficNov22To30: {
       channelNames: ["جستجوی ارگانیک","ارجاع از سایت","مستقیم","تبلیغات جستجو (Ads)","شبکه اجتماعی"],
       channelCounts: [[548194, 92887], [74821, 57566], [46152, 19983], [13698, 8337], [252, 153]],

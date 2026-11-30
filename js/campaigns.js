@@ -391,10 +391,13 @@ window.openBlackFridayReport = function(campaignId = '') {
     `
   ).join('');
   const landingEvents = blackFriday.landingUtmEvents;
+  const landingSignups = blackFriday.landingUtmSignupEvents;
   $id('black-friday-landing-events-total').textContent =
     `مجموع رویدادهای لندینگ ${smsNumber.format(landingEvents.total)}`;
+  $id('black-friday-landing-signups-total').textContent =
+    `رویداد ثبت‌نام ${smsNumber.format(landingSignups.total)} | ${landingSignups.period} | فیلتر کمپین UTM شامل ${landingSignups.campaignFilter}`;
   $id('black-friday-landing-events-sources').innerHTML = landingEvents.sources.map(({ source, count }) => `
-    <tr><th scope="row"><bdi dir="ltr">${source}</bdi></th><td>${smsNumber.format(count)}</td></tr>
+    <tr><th scope="row"><bdi dir="ltr">${source}</bdi></th><td>${smsNumber.format(count)}</td><td>${formatTrafficCount(landingSignups.bySource[source.toLowerCase()])}</td></tr>
   `).join('');
   const siteTraffic = blackFriday.siteTrafficNov22To30;
   $id('site-traffic-channels').innerHTML = siteTraffic.channelCounts.map(
