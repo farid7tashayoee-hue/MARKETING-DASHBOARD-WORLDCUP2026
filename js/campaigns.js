@@ -390,6 +390,20 @@ window.openBlackFridayReport = function(campaignId = '') {
       </tr>
     `
   ).join('');
+  const siteTraffic = blackFriday.siteTrafficNov22To30;
+  $id('site-traffic-channels').innerHTML = siteTraffic.channelCounts.map(
+    ([sessions, uniqueVisitors], index) => trafficRow({ name: siteTraffic.channelNames[index], sessions, uniqueVisitors })
+  ).join('');
+  const [siteSessions, siteVisitors] = siteTraffic.total;
+  $id('site-traffic-total').innerHTML = trafficRow({ name: 'مجموع گزارش', sessions: siteSessions, uniqueVisitors: siteVisitors });
+  $id('site-traffic-sources').innerHTML = siteTraffic.sources.map(([source, channel, sessions, visitors]) => `
+    <tr>
+      <th scope="row"><bdi dir="ltr">${source}</bdi></th>
+      <td>${siteTraffic.channelNames[channel]}</td>
+      <td>${smsNumber.format(sessions)}</td>
+      <td>${smsNumber.format(visitors)}</td>
+    </tr>
+  `).join('');
   showView('black-friday');
 };
 
