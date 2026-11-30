@@ -19,6 +19,17 @@ const CAMPAIGN_DATA = {
     engagedUsers: 4584,
     signups: 2549,
     weeklySiteSignups: 3921,
+    completedPurchases: {
+      total: 43,
+      bySource: {
+        google: 28,
+        '(direct)': 12,
+        bing: 3,
+        'panel.azkivam.com': 3,
+        sms: 3,
+        ticket: 1
+      }
+    },
     addToCart: {
       total: 2780,
       bySource: {
