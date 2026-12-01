@@ -400,6 +400,19 @@ window.openBlackFridayReport = function(campaignId = '') {
     <tr><th scope="row"><bdi dir="ltr">${source}</bdi></th><td>${smsNumber.format(count)}</td><td>${formatTrafficCount(landingSignups.bySource[source.toLowerCase()])}</td></tr>
   `).join('');
   const siteTraffic = blackFriday.siteTrafficNov22To30;
+  const brandGrowth = new Intl.NumberFormat('fa-IR', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+  const brandMetrics = [
+    ['نمایش جست‌وجوی برند', 'Brand Search Impressions', blackFriday.brandSearch.impressions],
+    ['کلیک برند', 'Brand Search Clicks', blackFriday.brandSearch.clicks]
+  ];
+  $id('black-friday-brand-search').innerHTML = brandMetrics.map(([label, english, { previous, current }]) => `
+    <tr>
+      <th scope="row">${label}<br><bdi dir="ltr">${english}</bdi></th>
+      <td>${smsNumber.format(previous)}</td>
+      <td>${smsNumber.format(current)}</td>
+      <td><bdi>${brandGrowth.format((current - previous) / previous)}</bdi></td>
+    </tr>
+  `).join('');
   $id('site-traffic-channels').innerHTML = siteTraffic.channelCounts.map(
     ([sessions, uniqueVisitors], index) => trafficRow({ name: siteTraffic.channelNames[index], sessions, uniqueVisitors })
   ).join('');

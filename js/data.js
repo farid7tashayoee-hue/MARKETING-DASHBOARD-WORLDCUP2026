@@ -19,6 +19,10 @@ const CAMPAIGN_DATA = {
     engagedUsers: 4584,
     signups: 2549,
     weeklySiteSignups: 3921,
+    brandSearch: {
+      impressions: { previous: 16471, current: 30626 },
+      clicks: { previous: 14079, current: 26528 }
+    },
     landingUtmEvents: {
       total: 71703,
       sources: [
