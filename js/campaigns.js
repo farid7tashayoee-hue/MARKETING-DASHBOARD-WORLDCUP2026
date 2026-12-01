@@ -368,6 +368,10 @@ window.openBlackFridayReport = function(campaignId = '') {
       <td>${formatTrafficCount(sessions)}</td>
     </tr>
   `).join('');
+  const totalChannelSpend = channelPerformance.reduce((total, channel) => total + (channel.costToman ?? 0), 0);
+  $id('black-friday-channel-spend-total').innerHTML = `
+    <tr><th scope="row">جمع هزینهٔ ثبت‌شده</th><td>${smsNumber.format(totalChannelSpend)}</td><td colspan="6"></td></tr>
+  `;
   const adsMetrics = [
     ['نمایش', ads.impressions],
     ['کلیک', ads.clicks],
