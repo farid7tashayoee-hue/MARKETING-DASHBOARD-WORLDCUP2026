@@ -273,6 +273,10 @@ window.openBlackFridayReport = function(campaignId = '') {
     ['مانده بودجه پیامک (تومان)', budgetToman - spentToman]
   ];
   const smsNumber = new Intl.NumberFormat('fa-IR');
+  const smsBalances = {
+    تپسل: budgetToman - spentToman,
+    نجوا: monthlyRoutine.najva.balanceToman
+  };
   $id('black-friday-social-post-views').textContent = smsNumber.format(blackFriday.socialPost.views);
   $id('black-friday-social-post-name').textContent = blackFriday.socialPost.name;
   const reelPercent = new Intl.NumberFormat('fa-IR', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -297,6 +301,7 @@ window.openBlackFridayReport = function(campaignId = '') {
         <td>${smsNumber.format(sessions)}</td>
         <td>${smsNumber.format(signups)}</td>
         <td>${smsNumber.format(costToman)}</td>
+        <td>${smsNumber.format(smsBalances[provider])}</td>
         <td>${signups ? smsNumber.format(Math.round(costToman / signups)) : '—'}</td>
       </tr>
     `
@@ -345,7 +350,7 @@ window.openBlackFridayReport = function(campaignId = '') {
       ...sms,
       name: 'پیامک ' + sms.provider,
       clicks: sms.provider === 'نجوا' ? najvaSms.reduce((sum, message) => sum + message.clicks, 0) : null,
-      balance: sms.provider === 'نجوا' ? monthlyRoutine.najva.balanceToman : budgetToman - spentToman,
+      balance: smsBalances[sms.provider],
       balanceLabel: sms.provider === 'نجوا' ? 'مانده نجوا' : 'مانده بودجه پیامک'
     })),
     { name: 'ریچ‌پیج‌های اینستاگرام', ...reach },
@@ -369,6 +374,7 @@ window.openBlackFridayReport = function(campaignId = '') {
     ['سشن', ads.sessions],
     ['ثبت‌نام', ads.signups],
     ['هزینه کل (تومان)', ads.costToman],
+    ['موجودی پنل تپسل (تومان)', monthlyRoutine.tapsellBalanceToman],
     ['هزینه هر ثبت‌نام (تومان)<br><bdi dir="ltr">Cost per Registration (CPR)</bdi>', ads.signups ? Math.round(ads.costToman / ads.signups) : null]
   ];
   $id('black-friday-tapsell-ads').innerHTML = adsMetrics.map(([label, value]) => `
@@ -514,7 +520,9 @@ function renderBlackFridayYektanet(campaigns, balanceToman) {
   $id('black-friday-yektanet-rows').innerHTML = campaigns.map(campaign =>
     row(`${campaign.name}<br><bdi dir="ltr">${campaign.code}</bdi><br><span class="ch-platform-badge">یکتانت</span>`, campaign)
   ).join('');
-  $id('black-friday-yektanet-total').innerHTML = row('مجموع', totals);
+  $id('black-friday-yektanet-total').innerHTML = row('مجموع', totals) + `
+    <tr><th scope="row">موجودی پنل یکتانت (تومان)</th><td colspan="7">${number.format(balanceToman)}</td></tr>
+  `;
   const metrics = [
     ['هزینه هر سشن', costPer(totals.cost, totals.sessions), 'Cost per Session (CPS)'],
     ['هزینه هر رخداد سشن لندینگ', costPer(totals.cost, totals.landingSessions), 'Cost per Landing Session'],
