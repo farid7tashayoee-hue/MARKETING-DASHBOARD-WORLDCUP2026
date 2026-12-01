@@ -306,6 +306,10 @@ window.openBlackFridayReport = function(campaignId = '') {
       </tr>
     `
   ).join('');
+  const smsSpend = blackFriday.smsPerformance.reduce((sum, { costToman }) => sum + costToman, 0);
+  $id('black-friday-sms-spend-total').innerHTML = `
+    <tr><th scope="row" colspan="4">جمع هزینهٔ پیامک (تومان)</th><td>${smsNumber.format(smsSpend)}</td><td colspan="2"></td></tr>
+  `;
   $id('black-friday-tapsell-sms').innerHTML = smsStatuses.map(([label, count]) => `
     <div class="kpi-card">
       <div class="kpi-val">${smsNumber.format(count)}</div>
@@ -545,7 +549,7 @@ function renderBlackFridayNajva(messages, balanceToman) {
     key, messages.reduce((sum, message) => sum + message[key], 0)
   ]));
   $id('black-friday-najva-rows').innerHTML = messages.map(row).join('');
-  $id('black-friday-najva-total').innerHTML = row({ name: 'مجموع', dateTime: '—', ...totals });
+  $id('black-friday-najva-total').innerHTML = row({ name: 'جمع عملکرد و هزینهٔ ارسال‌ها', dateTime: '—', ...totals });
 }
 
 function renderBlackFridayYektanet(campaigns, balanceToman) {
@@ -565,7 +569,7 @@ function renderBlackFridayYektanet(campaigns, balanceToman) {
   $id('black-friday-yektanet-rows').innerHTML = campaigns.map(campaign =>
     row(`${campaign.name}<br><bdi dir="ltr">${campaign.code}</bdi><br><span class="ch-platform-badge">یکتانت</span>`, campaign)
   ).join('');
-  $id('black-friday-yektanet-total').innerHTML = row('مجموع', totals) + `
+  $id('black-friday-yektanet-total').innerHTML = row('جمع عملکرد و هزینهٔ یکتانت', totals) + `
     <tr><th scope="row">موجودی پنل یکتانت (تومان)</th><td colspan="7">${number.format(balanceToman)}</td></tr>
   `;
   const metrics = [
