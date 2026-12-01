@@ -412,8 +412,10 @@ const CAMPAIGN_DATA = {
       contractAmountToman: 950000000,
       paidToman: 475000000,
       devices: ["mobile", "desktop"],
-      status: "not_started",
-      statusLabel: "هنوز اکران نشده"
+      startDate: "2026-11-23",
+      startDateFa: "۲ آذر ۱۴۰۵",
+      status: "started",
+      statusLabel: "اکران شد"
     },
     khabaronline: {
       label: "تمدید خبرآنلاین",

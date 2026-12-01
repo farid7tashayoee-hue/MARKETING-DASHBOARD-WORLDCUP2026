@@ -717,9 +717,15 @@ function renderChannelTable() {
   if (routine) {
     state.channels.forEach(ch => { const month = routineMonthInfo(ch.start_date); months.set(month.key, month.label); });
     if (routineMonth !== 'all' && !months.has(routineMonth)) routineMonth = 'all';
+    const tgju = window.CAMPAIGN_DATA.monthlyRoutine.tgju;
+    const launchMonth = routineMonthInfo(tgju.startDate);
+    months.set(launchMonth.key, launchMonth.label);
     const keys = [...months.keys()].sort().reverse();
     $id('routine-month').innerHTML = '<option value="all">همه ماه‌ها</option>' + keys.map(key => `<option value="${key}">${months.get(key)}</option>`).join('');
     $id('routine-month').value = routineMonth;
+    const tgjuLaunch = $id('routine-tgju-launch');
+    tgjuLaunch.hidden = routineMonth !== 'all' && routineMonth !== launchMonth.key;
+    tgjuLaunch.textContent = `${tgju.label} | ${tgju.statusLabel} در ${tgju.startDateFa}`;
     visible = state.channels.filter(ch => routineMonth === 'all' || routineMonthInfo(ch.start_date).key === routineMonth);
     const total = visible.reduce((n, ch) => n + (Number(ch.spend_toman) || 0), 0);
     $id('routine-month-summary').textContent = `تعداد ردیف: ${fmt(visible.length)} | جمع هزینه کانال‌ها و پرداخت‌های ثبت‌شده: ${fmt(total)} تومان`;
