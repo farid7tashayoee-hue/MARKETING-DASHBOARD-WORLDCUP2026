@@ -275,6 +275,20 @@ window.openBlackFridayReport = function(campaignId = '') {
   const smsNumber = new Intl.NumberFormat('fa-IR');
   $id('black-friday-social-post-views').textContent = smsNumber.format(blackFriday.socialPost.views);
   $id('black-friday-social-post-name').textContent = blackFriday.socialPost.name;
+  const reelPercent = new Intl.NumberFormat('fa-IR', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const reelCards = metrics => metrics.map(([label, value]) => `
+    <div class="kpi-card">
+      <div class="kpi-val">${typeof value === 'number' ? smsNumber.format(value) : value}</div>
+      <div class="kpi-lbl">${label}</div>
+    </div>
+  `).join('');
+  $id('black-friday-social-post-metrics').innerHTML = reelCards(blackFriday.socialPost.metrics);
+  $id('black-friday-social-post-sources').innerHTML = reelCards(
+    blackFriday.socialPost.viewSources.map(([label, value]) => [label, reelPercent.format(value / 100)])
+  );
+  $id('black-friday-social-post-rates').innerHTML = reelCards(
+    blackFriday.socialPost.rates.map(([label, value]) => [label, reelPercent.format(value / 100)])
+  );
   $id('black-friday-sms-performance').innerHTML = blackFriday.smsPerformance.map(
     ({ provider, audience, sessions, signups, costToman }) => `
       <tr>

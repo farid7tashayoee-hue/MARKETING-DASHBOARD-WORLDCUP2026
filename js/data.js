@@ -19,7 +19,25 @@ const CAMPAIGN_DATA = {
     engagedUsers: 4584,
     signups: 2549,
     weeklySiteSignups: 3921,
-    socialPost: { name: 'fardin karash', views: 318000 },
+    socialPost: {
+      name: 'fardin karash',
+      views: 318532,
+      metrics: [
+        ['بیننده (Viewers)', 223404], ['میانگین زمان تماشا (ثانیه)', 25],
+        ['دنبال‌کنندهٔ جدید (Follows)', 37], ['پسند (Likes)', '۱۶ هزار'],
+        ['نظر (Comments)', 290], ['بازنشر (Reposts)', 90],
+        ['اشتراک‌گذاری (Shares)', '۳٫۹ هزار'], ['ذخیره (Saves)', 938]
+      ],
+      viewSources: [
+        ['فید (Feed)', 70.2], ['تب ریلز (Reels Tab)', 20.7], ['اکسپلور (Explore)', 5.5],
+        ['پروفایل (Profile)', 2.4], ['استوری (Stories)', 0.3]
+      ],
+      rates: [
+        ['رد کردن (Skip Rate)', 43], ['اشتراک‌گذاری (Share Rate)', 1.7],
+        ['پسند (Like Rate)', 7.1], ['ذخیره (Save Rate)', 0.4],
+        ['بازنشر (Repost Rate)', 0], ['نظر (Comment Rate)', 0.1]
+      ]
+    },
     brandSearch: {
       impressions: { previous: 16471, current: 30626 },
       clicks: { previous: 14079, current: 26528 }
