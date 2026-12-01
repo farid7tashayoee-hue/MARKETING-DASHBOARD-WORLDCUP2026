@@ -18,7 +18,7 @@ const CAMPAIGN_DATA = {
     campaignDates: "۱ تا ۸ آذر ۱۴۰۵",
     engagedUsers: 4584,
     signups: 2549,
-    weeklySiteSignups: 3921,
+    weeklySiteSignups: 4332,
     socialPost: {
       name: 'fardin karash',
       views: 318532,
