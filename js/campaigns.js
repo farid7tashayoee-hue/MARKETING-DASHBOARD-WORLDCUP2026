@@ -283,7 +283,6 @@ window.openBlackFridayReport = function(campaignId = '') {
     </div>
   `).join('');
   $id('black-friday-social-post-metrics').innerHTML = reelCards(blackFriday.socialPost.metrics);
-  $id('black-friday-social-post-campaign').innerHTML = reelCards(blackFriday.socialPost.campaignMetrics);
   $id('black-friday-social-post-sources').innerHTML = reelCards(
     blackFriday.socialPost.viewSources.map(([label, value]) => [label, reelPercent.format(value / 100)])
   );
@@ -336,6 +335,31 @@ window.openBlackFridayReport = function(campaignId = '') {
   $id('black-friday-channel-total').innerHTML = trafficRow(total);
   const formatTrafficCount = count => count == null ? '—' : smsNumber.format(count);
   const ads = blackFriday.tapsellAds;
+  const yektanetTotals = Object.fromEntries(['cost', 'clicks', 'sessions', 'landingSessions'].map(key => [
+    key, yektanet.reduce((sum, campaign) => sum + campaign[key], 0)
+  ]));
+  const channelPerformance = [
+    { name: 'یکتانت', costToman: yektanetTotals.cost, clicks: yektanetTotals.clicks, sessions: yektanetTotals.sessions, events: yektanetTotals.landingSessions },
+    { name: 'تبلیغات تپسل', ...ads },
+    ...blackFriday.smsPerformance.map(sms => ({
+      ...sms,
+      name: 'پیامک ' + sms.provider,
+      clicks: sms.provider === 'نجوا' ? najvaSms.reduce((sum, message) => sum + message.clicks, 0) : null
+    })),
+    { name: 'ریچ‌پیج‌های اینستاگرام', ...reach },
+    { name: 'ریل فردین' }
+  ];
+  $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, clicks, signups, events, sessions }) => `
+    <tr>
+      <th scope="row">${name}</th>
+      <td>${formatTrafficCount(costToman)}</td>
+      <td>${formatTrafficCount(clicks)}</td>
+      <td>${formatTrafficCount(costToman != null && clicks > 0 ? Math.round(costToman / clicks) : null)}</td>
+      <td>${formatTrafficCount(signups)}</td>
+      <td>${formatTrafficCount(events)}</td>
+      <td>${formatTrafficCount(sessions)}</td>
+    </tr>
+  `).join('');
   const adsMetrics = [
     ['نمایش', ads.impressions],
     ['کلیک', ads.clicks],
