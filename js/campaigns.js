@@ -353,6 +353,9 @@ window.openBlackFridayReport = function(campaignId = '') {
     ...blackFriday.smsPerformance.map(sms => ({
       ...sms,
       name: 'پیامک ' + sms.provider,
+      smsSent: sms.provider === 'نجوا'
+        ? najvaSms.reduce((sum, message) => sum + message.sent, 0)
+        : reachedCarrier + delivered + notReachedPhone + blacklisted,
       clicks: sms.provider === 'نجوا' ? najvaSms.reduce((sum, message) => sum + message.clicks, 0) : null,
       balance: smsBalances[sms.provider],
       balanceLabel: sms.provider === 'نجوا' ? 'مانده نجوا' : 'مانده بودجه پیامک'
@@ -360,11 +363,12 @@ window.openBlackFridayReport = function(campaignId = '') {
     { name: 'ریچ‌پیج‌های اینستاگرام', ...reach },
     { name: 'ریل فردین' }
   ];
-  $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, balance, balanceLabel, clicks, signups, events, sessions }) => `
+  $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, balance, balanceLabel, smsSent, clicks, signups, events, sessions }) => `
     <tr>
       <th scope="row">${name}</th>
       <td>${formatTrafficCount(costToman)}</td>
       <td>${formatTrafficCount(balance)}${balanceLabel ? `<br><small>${balanceLabel}</small>` : ''}</td>
+      <td>${formatTrafficCount(smsSent)}</td>
       <td>${formatTrafficCount(clicks)}</td>
       <td>${formatTrafficCount(costToman != null && clicks > 0 ? Math.round(costToman / clicks) : null)}</td>
       <td>${formatTrafficCount(signups)}</td>
@@ -374,7 +378,7 @@ window.openBlackFridayReport = function(campaignId = '') {
   `).join('');
   const totalChannelSpend = channelPerformance.reduce((total, channel) => total + (channel.costToman ?? 0), 0);
   $id('black-friday-channel-spend-total').innerHTML = `
-    <tr><th scope="row">جمع هزینهٔ ثبت‌شده</th><td>${smsNumber.format(totalChannelSpend)}</td><td colspan="6"></td></tr>
+    <tr><th scope="row">جمع هزینهٔ ثبت‌شده</th><td>${smsNumber.format(totalChannelSpend)}</td><td colspan="7"></td></tr>
   `;
   const adsMetrics = [
     ['نمایش', ads.impressions],
