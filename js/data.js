@@ -28,6 +28,13 @@ const CAMPAIGN_DATA = {
         ['نظر (Comments)', 290], ['بازنشر (Reposts)', 90],
         ['اشتراک‌گذاری (Shares)', '۳٫۹ هزار'], ['ذخیره (Saves)', 938]
       ],
+      campaignMetrics: [
+        ['کلیک لینک (Link Clicks)', null],
+        ['هزینه هر کلیک (Cost per Click, CPC)', null],
+        ['ثبت‌نام منتسب (Registrations)', null],
+        ['رویداد سایت (Website Events)', null],
+        ['سشن ورودی (Sessions)', null]
+      ],
       viewSources: [
         ['فید (Feed)', 70.2], ['تب ریلز (Reels Tab)', 20.7], ['اکسپلور (Explore)', 5.5],
         ['پروفایل (Profile)', 2.4], ['استوری (Stories)', 0.3]

@@ -278,11 +278,12 @@ window.openBlackFridayReport = function(campaignId = '') {
   const reelPercent = new Intl.NumberFormat('fa-IR', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const reelCards = metrics => metrics.map(([label, value]) => `
     <div class="kpi-card">
-      <div class="kpi-val">${typeof value === 'number' ? smsNumber.format(value) : value}</div>
+      <div class="kpi-val">${typeof value === 'number' ? smsNumber.format(value) : (value ?? 'داده موجود نیست')}</div>
       <div class="kpi-lbl">${label}</div>
     </div>
   `).join('');
   $id('black-friday-social-post-metrics').innerHTML = reelCards(blackFriday.socialPost.metrics);
+  $id('black-friday-social-post-campaign').innerHTML = reelCards(blackFriday.socialPost.campaignMetrics);
   $id('black-friday-social-post-sources').innerHTML = reelCards(
     blackFriday.socialPost.viewSources.map(([label, value]) => [label, reelPercent.format(value / 100)])
   );
