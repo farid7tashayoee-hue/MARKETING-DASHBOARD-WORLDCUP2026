@@ -273,6 +273,8 @@ window.openBlackFridayReport = function(campaignId = '') {
     ['مانده بودجه پیامک (تومان)', budgetToman - spentToman]
   ];
   const smsNumber = new Intl.NumberFormat('fa-IR');
+  $id('black-friday-social-post-views').textContent = smsNumber.format(blackFriday.socialPost.views);
+  $id('black-friday-social-post-name').textContent = blackFriday.socialPost.name;
   $id('black-friday-sms-performance').innerHTML = blackFriday.smsPerformance.map(
     ({ provider, audience, sessions, signups, costToman }) => `
       <tr>

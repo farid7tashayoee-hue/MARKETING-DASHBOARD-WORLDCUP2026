@@ -19,6 +19,7 @@ const CAMPAIGN_DATA = {
     engagedUsers: 4584,
     signups: 2549,
     weeklySiteSignups: 3921,
+    socialPost: { name: 'fardin karash', views: 318000 },
     brandSearch: {
       impressions: { previous: 16471, current: 30626 },
       clicks: { previous: 14079, current: 26528 }
