@@ -287,6 +287,10 @@ window.openBlackFridayReport = function(campaignId = '') {
     </div>
   `).join('');
   $id('black-friday-social-post-metrics').innerHTML = reelCards(blackFriday.socialPost.metrics);
+  const story = blackFriday.minikarenStory;
+  $id('black-friday-minikaren-story').innerHTML = reelCards([
+    ['کلیک لینک (Link Clicks)', story.linkClicks], ...story.metrics
+  ]);
   $id('black-friday-social-post-sources').innerHTML = reelCards(
     blackFriday.socialPost.viewSources.map(([label, value]) => [label, reelPercent.format(value / 100)])
   );
@@ -361,7 +365,8 @@ window.openBlackFridayReport = function(campaignId = '') {
       balanceLabel: sms.provider === 'نجوا' ? 'مانده نجوا' : 'مانده بودجه پیامک'
     })),
     { name: 'ریچ‌پیج‌های اینستاگرام', ...reach },
-    { name: 'ریل فردین' }
+    { name: 'ریل فردین' },
+    { name: 'استوری minikaren', clicks: story.linkClicks }
   ];
   $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, balance, balanceLabel, smsSent, clicks, signups, events, sessions }) => `
     <tr>

@@ -19,6 +19,19 @@ const CAMPAIGN_DATA = {
     engagedUsers: 4584,
     signups: 2549,
     weeklySiteSignups: 4332,
+    minikarenStory: {
+      linkClicks: 61,
+      metrics: [
+        ['بازدید (Views)', 193511], ['تعامل (Interactions)', 629],
+        ['تپ روی منشن اکسیراز (Sticker Taps)', 131], ['پاسخ (Replies)', 12],
+        ['اشتراک‌گذاری (Shares)', 13], ['فعالیت پروفایل (Profile Activity)', 58],
+        ['بازدید پروفایل (Profile Visits)', 56], ['دنبال‌کنندهٔ جدید (Follows)', 2],
+        ['کل جابه‌جایی‌ها (Navigation)', 190461], ['جلو (Forward)', 169555],
+        ['عقب (Back)', 12540], ['خروج (Exited)', 6094], ['استوری بعدی (Next Story)', 2272],
+        ['سهم دنبال‌کنندگان از بازدید (Followers)', '۷۸٫۹٪'],
+        ['سهم غیردنبال‌کنندگان از بازدید (Non-followers)', '۲۱٫۱٪']
+      ]
+    },
     socialPost: {
       name: 'fardin karash',
       views: 318532,
