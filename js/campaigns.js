@@ -738,7 +738,7 @@ function renderChannelTable() {
   });
 
   if (!sorted.length) {
-    $id('channel-tbody').innerHTML = '<tr><td colspan="14" class="empty-row">هنوز کانالی اضافه نشده</td></tr>';
+    $id('channel-tbody').innerHTML = '<tr><td colspan="15" class="empty-row">هنوز کانالی اضافه نشده</td></tr>';
   } else {
     let previousMonth = null;
     $id('channel-tbody').innerHTML = sorted.map(ch => {
@@ -746,7 +746,7 @@ function renderChannelTable() {
       const month = routineMonthInfo(ch.start_date);
       if (routine && month.key !== previousMonth) {
         const total = sorted.filter(row => routineMonthInfo(row.start_date).key === month.key).reduce((n, row) => n + (Number(row.spend_toman) || 0), 0);
-        heading = `<tr class="routine-month-heading"><td colspan="14">${month.label} — جمع هزینه ثبت‌شده: ${fmt(total)} تومان</td></tr>`;
+        heading = `<tr class="routine-month-heading"><td colspan="15">${month.label} — جمع هزینه ثبت‌شده: ${fmt(total)} تومان</td></tr>`;
         previousMonth = month.key;
       }
       const conv = pct(ch.signups || 0, ch.sessions || 0);
@@ -764,6 +764,7 @@ function renderChannelTable() {
         <td>${fmt(ch.purchases)}</td>
         <td>${conv ? toFa(conv) + '٪' : '—'}</td>
         <td>${ch.spend_toman ? fmtMoney(ch.spend_toman) : '—'}</td>
+        <td>${ch.budget_toman == null ? '—' : new Intl.NumberFormat('fa-IR').format(ch.budget_toman)}</td>
         <td>${reportedBalance != null ? new Intl.NumberFormat('fa-IR').format(reportedBalance) + ' تومان' : remaining != null ? fmtMoney(remaining) : '—'}</td>
         <td>${ch.start_date || ch.end_date ? `${ch.start_date || '؟'} تا ${ch.end_date || '؟'}` : '—'}</td>
         <td>${ch._seeded ? '' : `<button class="btn-del" onclick="delChannel('${ch.id}')">حذف</button>`}</td>
