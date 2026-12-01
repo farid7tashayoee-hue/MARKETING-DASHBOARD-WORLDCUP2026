@@ -289,7 +289,9 @@ window.openBlackFridayReport = function(campaignId = '') {
   $id('black-friday-social-post-metrics').innerHTML = reelCards(blackFriday.socialPost.metrics);
   const story = blackFriday.minikarenStory;
   $id('black-friday-minikaren-story').innerHTML = reelCards([
-    ['کلیک لینک (Link Clicks)', story.linkClicks], ...story.metrics
+    ['کلیک لینک (Link Clicks)', story.linkClicks],
+    ['هزینه استوری (تومان)', story.costToman],
+    ...story.metrics
   ]);
   $id('black-friday-social-post-sources').innerHTML = reelCards(
     blackFriday.socialPost.viewSources.map(([label, value]) => [label, reelPercent.format(value / 100)])
@@ -366,12 +368,13 @@ window.openBlackFridayReport = function(campaignId = '') {
     })),
     { name: 'ریچ‌پیج‌های اینستاگرام', ...reach },
     { name: 'ریل فردین' },
-    { name: 'استوری minikaren', clicks: story.linkClicks }
+    { name: 'استوری minikaren', clicks: story.linkClicks, costToman: story.costToman },
+    ...blackFriday.otherInfluencerCosts
   ];
-  $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, balance, balanceLabel, smsSent, clicks, signups, events, sessions }) => `
+  $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, costNote, balance, balanceLabel, smsSent, clicks, signups, events, sessions }) => `
     <tr>
       <th scope="row">${name}</th>
-      <td>${formatTrafficCount(costToman)}</td>
+      <td>${formatTrafficCount(costToman)}${costNote ? `<br><small>${costNote}</small>` : ''}</td>
       <td>${formatTrafficCount(balance)}${balanceLabel ? `<br><small>${balanceLabel}</small>` : ''}</td>
       <td>${formatTrafficCount(smsSent)}</td>
       <td>${formatTrafficCount(clicks)}</td>

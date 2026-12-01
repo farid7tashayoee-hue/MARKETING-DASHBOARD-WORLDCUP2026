@@ -21,6 +21,7 @@ const CAMPAIGN_DATA = {
     weeklySiteSignups: 4332,
     minikarenStory: {
       linkClicks: 61,
+      costToman: 38000000,
       metrics: [
         ['بازدید (Views)', 193511], ['تعامل (Interactions)', 629],
         ['تپ روی منشن اکسیراز (Sticker Taps)', 131], ['پاسخ (Replies)', 12],
@@ -32,6 +33,10 @@ const CAMPAIGN_DATA = {
         ['سهم غیردنبال‌کنندگان از بازدید (Non-followers)', '۲۱٫۱٪']
       ]
     },
+    otherInfluencerCosts: [
+      { name: 'استوری shahabmusavi3', costToman: 35000000 },
+      { name: 'minipordel', costToman: null, costNote: 'رقم تصویر: 10,000,00' }
+    ],
     socialPost: {
       name: 'fardin karash',
       views: 318532,
