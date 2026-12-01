@@ -339,20 +339,23 @@ window.openBlackFridayReport = function(campaignId = '') {
     key, yektanet.reduce((sum, campaign) => sum + campaign[key], 0)
   ]));
   const channelPerformance = [
-    { name: 'یکتانت', costToman: yektanetTotals.cost, clicks: yektanetTotals.clicks, sessions: yektanetTotals.sessions, events: yektanetTotals.landingSessions },
-    { name: 'تبلیغات تپسل', ...ads },
+    { name: 'یکتانت', costToman: yektanetTotals.cost, balance: yektanetBalanceToman, balanceLabel: 'موجودی پنل', clicks: yektanetTotals.clicks, sessions: yektanetTotals.sessions, events: yektanetTotals.landingSessions },
+    { name: 'تبلیغات تپسل', ...ads, balance: monthlyRoutine.tapsellBalanceToman, balanceLabel: 'موجودی پنل' },
     ...blackFriday.smsPerformance.map(sms => ({
       ...sms,
       name: 'پیامک ' + sms.provider,
-      clicks: sms.provider === 'نجوا' ? najvaSms.reduce((sum, message) => sum + message.clicks, 0) : null
+      clicks: sms.provider === 'نجوا' ? najvaSms.reduce((sum, message) => sum + message.clicks, 0) : null,
+      balance: sms.provider === 'نجوا' ? monthlyRoutine.najva.balanceToman : budgetToman - spentToman,
+      balanceLabel: sms.provider === 'نجوا' ? 'مانده نجوا' : 'مانده بودجه پیامک'
     })),
     { name: 'ریچ‌پیج‌های اینستاگرام', ...reach },
     { name: 'ریل فردین' }
   ];
-  $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, clicks, signups, events, sessions }) => `
+  $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, balance, balanceLabel, clicks, signups, events, sessions }) => `
     <tr>
       <th scope="row">${name}</th>
       <td>${formatTrafficCount(costToman)}</td>
+      <td>${formatTrafficCount(balance)}${balanceLabel ? `<br><small>${balanceLabel}</small>` : ''}</td>
       <td>${formatTrafficCount(clicks)}</td>
       <td>${formatTrafficCount(costToman != null && clicks > 0 ? Math.round(costToman / clicks) : null)}</td>
       <td>${formatTrafficCount(signups)}</td>
