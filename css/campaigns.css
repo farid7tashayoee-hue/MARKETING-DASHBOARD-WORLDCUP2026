@@ -304,6 +304,20 @@ body {
 }
 .data-table th:hover { background:rgba(232,193,86,.14); }
 .data-table th:last-child { cursor:default; }
+.report-sort {
+  width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  text-align:start;
+  cursor:pointer;
+}
+.report-sort::after { content:"↕"; margin-inline-start:.4em; opacity:.6; }
+[aria-sort="ascending"] > .report-sort::after { content:"↑"; opacity:1; }
+[aria-sort="descending"] > .report-sort::after { content:"↓"; opacity:1; }
+.report-sort:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 .data-table td {
   padding:10px 14px; text-align:right;
   border-bottom:1px solid rgba(255,255,255,.05);

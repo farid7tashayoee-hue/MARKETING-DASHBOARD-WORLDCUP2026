@@ -476,8 +476,49 @@ window.openBlackFridayReport = function(campaignId = '') {
       <td>${smsNumber.format(visitors)}</td>
     </tr>
   `).join('');
+  enableReportTableSorting($id('view-black-friday'));
   showView('black-friday');
 };
+
+function enableReportTableSorting(report) {
+  const collator = new Intl.Collator('fa-IR', { numeric: true, sensitivity: 'base' });
+  const sortValue = cell => {
+    const label = (cell.firstChild?.nodeType === 3 ? cell.firstChild.textContent : cell.textContent).trim();
+    if (!label || label === '—') return null;
+    const normalized = label.replace(/[۰-۹٠-٩]/g, digit => String(digit.charCodeAt(0) & 15))
+      .replace(/[٬,\u061c\u200e\u200f]/g, '').replace('٫', '.').replace('−', '-');
+    return /^[+-]?\d+(?:\.\d+)?\s*[%٪]?$/.test(normalized) ? parseFloat(normalized) : label;
+  };
+  for (const table of report.querySelectorAll('table')) {
+    const headers = Array.from(table.tHead.rows[0].cells);
+    const body = table.tBodies[0];
+    headers.forEach((header, index) => {
+      let button = header.querySelector('button');
+      if (!button) {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'report-sort';
+        button.append(...header.childNodes);
+        header.append(button);
+      }
+      header.removeAttribute('aria-sort');
+      button.onclick = () => {
+        const descending = header.getAttribute('aria-sort') === 'ascending';
+        headers.forEach(column => column.removeAttribute('aria-sort'));
+        header.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+        const rows = Array.from(body.rows, row => ({ row, value: sortValue(row.cells[index]) }));
+        rows.sort((a, b) => {
+          if (a.value == null || b.value == null) return Number(a.value == null) - Number(b.value == null);
+          const order = typeof a.value === 'number' && typeof b.value === 'number'
+            ? a.value - b.value
+            : collator.compare(a.value, b.value);
+          return descending ? -order : order;
+        });
+        body.append(...rows.map(({ row }) => row));
+      };
+    });
+  }
+}
 
 function renderBlackFridayNajva(messages, balanceToman) {
   const number = new Intl.NumberFormat('fa-IR');
