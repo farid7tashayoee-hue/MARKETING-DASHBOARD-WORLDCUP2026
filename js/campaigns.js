@@ -732,12 +732,18 @@ function renderChannelTable() {
     const tgju = window.CAMPAIGN_DATA.monthlyRoutine.tgju;
     const launchMonth = routineMonthInfo(tgju.startDate);
     months.set(launchMonth.key, launchMonth.label);
+    const chavosh = window.CAMPAIGN_DATA.monthlyRoutine.chavosh;
+    const paymentMonth = routineMonthInfo(chavosh.paymentDate);
+    months.set(paymentMonth.key, paymentMonth.label);
     const keys = [...months.keys()].sort().reverse();
     $id('routine-month').innerHTML = '<option value="all">همه ماه‌ها</option>' + keys.map(key => `<option value="${key}">${months.get(key)}</option>`).join('');
     $id('routine-month').value = routineMonth;
     const tgjuLaunch = $id('routine-tgju-launch');
     tgjuLaunch.hidden = routineMonth !== 'all' && routineMonth !== launchMonth.key;
     tgjuLaunch.textContent = `${tgju.label} | ${tgju.statusLabel} در ${tgju.startDateFa}`;
+    const chavoshPayment = $id('routine-chavosh-payment');
+    chavoshPayment.hidden = routineMonth !== 'all' && routineMonth !== paymentMonth.key;
+    chavoshPayment.textContent = `${chavosh.label} | پرداخت ${new Intl.NumberFormat('fa-IR').format(chavosh.paidToman)} تومان در ${chavosh.paymentDateFa}`;
     visible = state.channels.filter(ch => routineMonth === 'all' || routineMonthInfo(ch.start_date).key === routineMonth);
     const total = visible.reduce((n, ch) => n + (Number(ch.spend_toman) || 0), 0);
     $id('routine-month-summary').textContent = `تعداد ردیف: ${fmt(visible.length)} | جمع هزینه کانال‌ها و پرداخت‌های ثبت‌شده: ${fmt(total)} تومان`;

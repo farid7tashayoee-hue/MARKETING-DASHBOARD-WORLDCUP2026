@@ -446,6 +446,8 @@ const CAMPAIGN_DATA = {
       contractDate: "2026-11-22",
       contractDateFa: "۱ آذر ۱۴۰۵",
       contractAmountToman: 1000000000,
+      paymentDate: "2026-11-24",
+      paymentDateFa: "۳ آذر ۱۴۰۵",
       paidToman: 550000000
     },
     sabavision: {
