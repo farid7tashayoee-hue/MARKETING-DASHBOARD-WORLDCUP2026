@@ -398,12 +398,20 @@ const CAMPAIGN_DATA = {
       { provider: 'نجوا', audience: 'مناطق ۱ تا ۳ و ۵ تهران', sessions: 780, signups: 116, costToman: 146227000 }
     ],
     tapsellAds: {
-      impressions: null,
       clicks: 17400,
       sessions: 4900,
       signups: 49,
       costToman: 53759000
     },
+    // Azar day, impressions, viewed impressions, valid clicks, invalid clicks, spend (toman), session-0.
+    tapsellDaily: [
+      [3, 1274550, 651755, 1329, 17, 2250000, 383],
+      [4, 893483, 518698, 570, 6, 3010000, 194],
+      [5, 722375, 509370, 429, 0, 3003000, 172],
+      [6, 3115140, 2467590, 5451, 15, 20308000, 1631],
+      [7, 4690562, 3519009, 9620, 134, 25188000, 2536],
+      [8, 268212, 136427, 405, 104, 1396000, 157],
+    ],
     channelTraffic: {
       sources: [
         { source: 'google', channel: 'جستجوی ارگانیک', sessions: 543815, uniqueVisitors: 92361 },

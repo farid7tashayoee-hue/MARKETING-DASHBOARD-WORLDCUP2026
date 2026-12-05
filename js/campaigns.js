@@ -417,8 +417,20 @@ window.openBlackFridayReport = function(campaignId = '') {
   $id('black-friday-channel-spend-total').innerHTML = `
     <tr><th scope="row">جمع هزینهٔ ثبت‌شده</th><td>${smsNumber.format(totalChannelSpend)}</td><td colspan="10"></td></tr>
   `;
+  const tapsellDaily = blackFriday.tapsellDaily;
+  const tapsellTotals = tapsellDaily[0].slice(1).map((_, index) =>
+    tapsellDaily.reduce((sum, row) => sum + row[index + 1], 0)
+  );
+  const tapsellRow = (label, values) => `
+    <tr><th scope="row">${label}</th>${values.map(value => `<td>${smsNumber.format(value)}</td>`).join('')}</tr>
+  `;
+  $id('black-friday-tapsell-daily').innerHTML = tapsellDaily.map(([day, ...values]) =>
+    tapsellRow(smsNumber.format(day), values)
+  ).join('');
+  $id('black-friday-tapsell-daily-total').innerHTML = tapsellRow('مجموع پنل', tapsellTotals);
   const adsMetrics = [
-    ['نمایش', ads.impressions],
+    ['نمایش پنل، ۳ تا ۸ آذر (Impressions)', tapsellTotals[0]],
+    ['نمایش دیده‌شده در پنل، ۳ تا ۸ آذر', tapsellTotals[1]],
     ['کلیک', ads.clicks],
     ['سشن', ads.sessions],
     ['ثبت‌نام', ads.signups],
