@@ -784,10 +784,7 @@ function renderChannelTable() {
     $id('routine-month').value = routineMonth;
     const tgjuLaunch = $id('routine-tgju-launch');
     tgjuLaunch.hidden = routineMonth !== 'all' && routineMonth !== launchMonth.key;
-    const tgjuEnd = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
-      day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tehran'
-    }).format(new Date(tgju.endDateTime));
-    tgjuLaunch.textContent = `${tgju.label} | ${tgju.statusLabel} در ${tgju.startDateFa} | مبلغ جایگاه جدید ${new Intl.NumberFormat('fa-IR').format(tgju.paidToman)} تومان | پایان اکران ${tgjuEnd}`;
+    tgjuLaunch.textContent = `${tgju.label} | ${tgju.statusLabel} در ${tgju.startDateFa} | مبلغ جایگاه جدید ${new Intl.NumberFormat('fa-IR').format(tgju.paidToman)} تومان | پایان اکران ${tgju.endDateFa}`;
     const chavoshPayment = $id('routine-chavosh-payment');
     const shownYektanetPayments = yektanetPayments.filter(payment =>
       routineMonth === 'all' || routineMonthInfo(payment.requestedAt).key === routineMonth

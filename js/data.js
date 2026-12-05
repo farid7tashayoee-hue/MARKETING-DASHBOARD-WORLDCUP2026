@@ -533,7 +533,7 @@ const CAMPAIGN_DATA = {
       devices: ["mobile", "desktop"],
       startDate: "2026-11-23",
       startDateFa: "۲ آذر ۱۴۰۵",
-      endDateTime: "2026-12-06T16:00:00+03:30",
+      endDateFa: "۱۶ آذر ۱۴۰۵",
       status: "started",
       statusLabel: "اکران شد"
     },
