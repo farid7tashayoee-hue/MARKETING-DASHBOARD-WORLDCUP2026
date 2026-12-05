@@ -323,6 +323,19 @@ window.openBlackFridayReport = function(campaignId = '') {
     </div>
   `).join('');
   const reach = blackFriday.reachPages;
+  const reachDetails = blackFriday.reachPageDetails;
+  const safeReachText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const reachDetailRow = ([page, ...values]) => `
+    <tr>
+      <th scope="row"><bdi>${safeReachText(page)}</bdi></th>
+      ${values.map((value, index) => {
+        const label = typeof value === 'number' ? smsNumber.format(value) + (index === 8 ? '٪' : '') : safeReachText(value ?? '—');
+        return `<td><bdi>${label}</bdi></td>`;
+      }).join('')}
+    </tr>
+  `;
+  $id('black-friday-reach-detail-rows').innerHTML = reachDetails.rows.map(reachDetailRow).join('');
+  $id('black-friday-reach-detail-total').innerHTML = reachDetailRow(reachDetails.total);
   const reachMetrics = [
     ['تعداد پیج‌ها', reach.pages],
     ['نمایش یکتا', reach.uniqueImpressions],
