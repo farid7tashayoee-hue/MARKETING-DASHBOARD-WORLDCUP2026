@@ -127,9 +127,12 @@ const CAMPAIGN_DATA = {
         ['سهم غیردنبال‌کنندگان از بازدید (Non-followers)', '۲۱٫۱٪']
       ]
     },
-    otherInfluencerCosts: [
-      { name: 'استوری shahabmusavi3', costToman: 35000000 },
-      { name: 'minipordel', costToman: null, costNote: 'رقم تصویر: 10,000,00' }
+    influencerSheet: [
+      { handle: 'minikaren_', costToman: 38000000, views: 193000, clicks: 131, shares: 13, existingChannel: true },
+      { handle: 'fardin.karash', costToman: 255000000, views: 318500, clicks: null, shares: 3900, existingChannel: true },
+      { handle: 'shahbmusavi3', costToman: 35000000, views: 8500, clicks: 50, shares: 1 },
+      { handle: 'mitraa.and.avisa', costToman: 20000000, views: 26000, clicks: 73, shares: 12 },
+      { handle: 'minipordel', costToman: 14000000, views: 8400, clicks: 32, shares: 7 }
     ],
     socialPost: {
       name: 'fardin karash',

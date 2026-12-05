@@ -382,8 +382,19 @@ window.openBlackFridayReport = function(campaignId = '') {
     { name: 'ریچ‌پیج‌های اینستاگرام', ...reach },
     { name: 'ریل فردین' },
     { name: 'استوری minikaren', clicks: story.linkClicks, costToman: story.costToman },
-    ...blackFriday.otherInfluencerCosts
+    ...blackFriday.influencerSheet.filter(entry => !entry.existingChannel).map(({ handle, costToman, clicks }) => ({
+      name: handle, costToman, clicks
+    }))
   ];
+  $id('black-friday-influencer-sheet').innerHTML = blackFriday.influencerSheet.map(({ handle, costToman, views, clicks, shares }) => `
+    <tr>
+      <th scope="row"><a href="https://www.instagram.com/${handle}/"><bdi dir="ltr">${handle}</bdi></a></th>
+      <td>${formatTrafficCount(costToman)}</td>
+      <td>${formatTrafficCount(views)}</td>
+      <td>${formatTrafficCount(clicks)}</td>
+      <td>${formatTrafficCount(shares)}</td>
+    </tr>
+  `).join('');
   const channelCostPer = (cost, count) => formatTrafficCount(cost != null && count > 0 ? Math.round(cost / count) : null);
   $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, costNote, balance, balanceLabel, smsSent, clicks, signups, events, sessions, leads }) => `
     <tr>
