@@ -381,7 +381,7 @@ window.openBlackFridayReport = function(campaignId = '') {
       balanceLabel: sms.provider === 'نجوا' ? 'مانده نجوا' : 'مانده بودجه پیامک'
     })),
     { name: 'ریچ‌پیج‌های اینستاگرام', ...reach },
-    { name: 'ریل فردین' },
+    { name: 'ریل فردین', costToman: blackFriday.influencerSheet.find(entry => entry.handle === 'fardin.karash')?.costToman },
     { name: 'استوری minikaren', clicks: story.linkClicks, costToman: story.costToman },
     ...blackFriday.influencerSheet.filter(entry => !entry.existingChannel).map(({ handle, costToman, clicks }) => ({
       name: handle, costToman, clicks
