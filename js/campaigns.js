@@ -529,6 +529,17 @@ window.openBlackFridayReport = function(campaignId = '') {
     ['نمایش جست‌وجوی برند', 'Brand Search Impressions', blackFriday.brandSearch.impressions],
     ['کلیک برند', 'Brand Search Clicks', blackFriday.brandSearch.clicks]
   ];
+  const growthMetrics = [
+    ['رشد کاربران فعال ماهانه (MAU) نسبت به ماه قبل', { previous: previousMau, current: dashboardMau }],
+    ...brandMetrics.map(([label, , values]) => [`رشد ${label} (۱ تا ۸ آذر نسبت به ۲۳ تا ۳۰ آبان)`, values])
+  ];
+  $id('black-friday-growth-summary').innerHTML = growthMetrics.map(([label, { previous, current }]) => `
+    <div class="kpi-card">
+      <div class="kpi-val"><bdi>${brandGrowth.format((current - previous) / previous)}</bdi></div>
+      <div class="kpi-lbl">${label}</div>
+      <div class="kpi-lbl">از ${smsNumber.format(previous)} به ${smsNumber.format(current)}</div>
+    </div>
+  `).join('');
   $id('black-friday-brand-search').innerHTML = brandMetrics.map(([label, english, { previous, current }]) => `
     <tr>
       <th scope="row">${label}<br><bdi dir="ltr">${english}</bdi></th>
