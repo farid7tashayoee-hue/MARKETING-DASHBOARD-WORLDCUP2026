@@ -510,6 +510,10 @@ const CAMPAIGN_DATA = {
 
   /* ---- گزارش صباویژن — روتین ماهانه ---- */
   monthlyRoutine: {
+    yektanetPayments: [
+      { requestedAt: '2026-10-28', amountToman: 400000000 },
+      { requestedAt: '2026-11-03', amountToman: 360000000 }
+    ],
     tapsellBalanceToman: 331738541,
     najva: {
       label: "پیامک نجوا — بلک فرایدی",

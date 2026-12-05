@@ -261,6 +261,7 @@ window.openBlackFridayReport = function(campaignId = '') {
     </tr>
   `).join('');
   renderBlackFridayYektanet(yektanet, yektanetBalanceToman);
+  $id('black-friday-yektanet-payments').textContent = yektanetPaymentSummary(monthlyRoutine.yektanetPayments);
   renderBlackFridayNajva(najvaSms, monthlyRoutine.najva.balanceToman);
   const { reachedCarrier, delivered, notReachedPhone, blacklisted, budgetToman, spentToman } = blackFriday.tapsellSms;
   const smsStatuses = [
@@ -592,6 +593,16 @@ function renderBlackFridayNajva(messages, balanceToman) {
   $id('black-friday-najva-total').innerHTML = row({ name: 'جمع عملکرد و هزینهٔ ارسال‌ها', dateTime: '—', ...totals });
 }
 
+function yektanetPaymentSummary(payments) {
+  const number = new Intl.NumberFormat('fa-IR');
+  const date = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Tehran' });
+  const total = payments.reduce((sum, payment) => sum + payment.amountToman, 0);
+  const items = payments.map(({ requestedAt, amountToman }) =>
+    `${number.format(amountToman)} تومان (درخواست ${date.format(new Date(requestedAt + 'T12:00:00Z'))})`
+  );
+  return `شارژهای پرداخت‌شده و تأییدشدهٔ پنل یکتانت | ${items.join('، ')} | جمع پرداخت ${number.format(total)} تومان`;
+}
+
 function renderBlackFridayYektanet(campaigns, balanceToman) {
   const columns = ['cost', 'impressions', 'clicks', 'sessions', 'landingSessions', 'leads'];
   const totals = Object.fromEntries(columns.map(key => [
@@ -756,13 +767,18 @@ function renderChannelTable() {
   const months = new Map();
   if (routine) {
     state.channels.forEach(ch => { const month = routineMonthInfo(ch.start_date); months.set(month.key, month.label); });
-    if (routineMonth !== 'all' && !months.has(routineMonth)) routineMonth = 'all';
     const tgju = window.CAMPAIGN_DATA.monthlyRoutine.tgju;
     const launchMonth = routineMonthInfo(tgju.startDate);
     months.set(launchMonth.key, launchMonth.label);
     const chavosh = window.CAMPAIGN_DATA.monthlyRoutine.chavosh;
     const paymentMonth = routineMonthInfo(chavosh.paymentDate);
     months.set(paymentMonth.key, paymentMonth.label);
+    const yektanetPayments = window.CAMPAIGN_DATA.monthlyRoutine.yektanetPayments;
+    for (const payment of yektanetPayments) {
+      const month = routineMonthInfo(payment.requestedAt);
+      months.set(month.key, month.label);
+    }
+    if (routineMonth !== 'all' && !months.has(routineMonth)) routineMonth = 'all';
     const keys = [...months.keys()].sort().reverse();
     $id('routine-month').innerHTML = '<option value="all">همه ماه‌ها</option>' + keys.map(key => `<option value="${key}">${months.get(key)}</option>`).join('');
     $id('routine-month').value = routineMonth;
@@ -770,6 +786,12 @@ function renderChannelTable() {
     tgjuLaunch.hidden = routineMonth !== 'all' && routineMonth !== launchMonth.key;
     tgjuLaunch.textContent = `${tgju.label} | ${tgju.statusLabel} در ${tgju.startDateFa}`;
     const chavoshPayment = $id('routine-chavosh-payment');
+    const shownYektanetPayments = yektanetPayments.filter(payment =>
+      routineMonth === 'all' || routineMonthInfo(payment.requestedAt).key === routineMonth
+    );
+    const yektanetPayment = $id('routine-yektanet-payments');
+    yektanetPayment.hidden = shownYektanetPayments.length === 0;
+    yektanetPayment.textContent = shownYektanetPayments.length ? yektanetPaymentSummary(shownYektanetPayments) : '';
     chavoshPayment.hidden = routineMonth !== 'all' && routineMonth !== paymentMonth.key;
     chavoshPayment.textContent = `${chavosh.label} | پرداخت ${new Intl.NumberFormat('fa-IR').format(chavosh.paidToman)} تومان در ${chavosh.paymentDateFa}`;
     visible = state.channels.filter(ch => routineMonth === 'all' || routineMonthInfo(ch.start_date).key === routineMonth);
