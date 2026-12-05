@@ -566,7 +566,18 @@ const CAMPAIGN_DATA = {
       contractAmountToman: 1000000000,
       paymentDate: "2026-11-24",
       paymentDateFa: "۳ آذر ۱۴۰۵",
-      paidToman: 550000000
+      paidToman: 550000000,
+      weeklyReport: {
+        period: '۷ تا ۱۳ آذر ۱۴۰۵',
+        endDate: '2026-12-04',
+        signups: 2823,
+        costToman: 169380000,
+        clicks: 13709,
+        publishedAds: 356,
+        views: 1724000,
+        measuredLinks: 125,
+        balanceToman: 331020000
+      }
     },
     sabavision: {
       label: "گزارش صباویژن",

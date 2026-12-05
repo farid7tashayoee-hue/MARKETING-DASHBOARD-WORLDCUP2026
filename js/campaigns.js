@@ -820,6 +820,20 @@ function renderChannelTable() {
     yektanetPayment.textContent = shownYektanetPayments.length ? yektanetPaymentSummary(shownYektanetPayments) : '';
     chavoshPayment.hidden = routineMonth !== 'all' && routineMonth !== paymentMonth.key;
     chavoshPayment.textContent = `${chavosh.label} | پرداخت ${new Intl.NumberFormat('fa-IR').format(chavosh.paidToman)} تومان در ${chavosh.paymentDateFa}`;
+    const weekly = chavosh.weeklyReport;
+    const weeklyRow = $id('routine-chavosh-weekly-report');
+    weeklyRow.hidden = routineMonth !== 'all' && routineMonth !== routineMonthInfo(weekly.endDate).key;
+    const weeklyNumber = new Intl.NumberFormat('fa-IR');
+    weeklyRow.textContent = [
+      `عملکرد چاوش، ${weekly.period}`,
+      `${weeklyNumber.format(weekly.signups)} اکشن ثبت‌نام`,
+      `خرج ${weeklyNumber.format(weekly.costToman)} تومان`,
+      `هزینه هر ثبت‌نام ${weeklyNumber.format(Math.round(weekly.costToman / weekly.signups))} تومان`,
+      `${weeklyNumber.format(weekly.clicks)} کلیک`,
+      `${weeklyNumber.format(weekly.publishedAds)} تبلیغ منتشرشده`,
+      `${weeklyNumber.format(weekly.views)} بازدید (از ${weeklyNumber.format(weekly.measuredLinks)} لینک)`,
+      `اعتبار باقی‌مانده ${weeklyNumber.format(weekly.balanceToman)} تومان`
+    ].join(' | ');
     visible = state.channels.filter(ch => routineMonth === 'all' || routineMonthInfo(ch.start_date).key === routineMonth);
     const total = visible.reduce((n, ch) => n + (Number(ch.spend_toman) || 0), 0);
     $id('routine-month-summary').textContent = `تعداد ردیف: ${fmt(visible.length)} | جمع هزینه کانال‌ها و پرداخت‌های ثبت‌شده: ${fmt(total)} تومان`;
