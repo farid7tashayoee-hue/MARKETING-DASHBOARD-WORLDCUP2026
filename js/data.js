@@ -557,6 +557,7 @@ const CAMPAIGN_DATA = {
       label: "تمدید خبرآنلاین",
       recordedAt: "2026-11-23",
       contractAmountToman: 680000000,
+      monthlyViews: { min: 50000000, max: 70000000 },
       paidToman: 340000000
     },
     chavosh: {

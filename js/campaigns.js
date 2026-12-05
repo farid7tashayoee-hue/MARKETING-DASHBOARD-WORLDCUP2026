@@ -822,6 +822,10 @@ function renderChannelTable() {
     tgjuLaunch.hidden = routineMonth !== 'all' && routineMonth !== launchMonth.key;
     tgjuLaunch.textContent = `${tgju.label} | ${tgju.statusLabel} در ${tgju.startDateFa} | مبلغ جایگاه جدید ${new Intl.NumberFormat('fa-IR').format(tgju.paidToman)} تومان | پایان اکران ${tgju.endDateFa}`;
     tgjuLaunch.textContent += ` | بازدید ماهانهٔ جایگاه ${new Intl.NumberFormat('fa-IR').format(tgju.monthlyPlacementViews)}`;
+    const { min, max } = window.CAMPAIGN_DATA.monthlyRoutine.khabaronline.monthlyViews;
+    const millions = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 });
+    $id('routine-khabaronline-views').textContent =
+      `بازدید ماهانهٔ خبرآنلاین طبق اعلام تیم، ${millions.format(min / 1000000)} تا ${millions.format(max / 1000000)} میلیون`;
     const chavoshPayment = $id('routine-chavosh-payment');
     const shownYektanetPayments = yektanetPayments.filter(payment =>
       routineMonth === 'all' || routineMonthInfo(payment.requestedAt).key === routineMonth
