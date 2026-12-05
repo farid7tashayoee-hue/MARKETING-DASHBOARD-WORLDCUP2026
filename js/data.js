@@ -512,7 +512,7 @@ const CAMPAIGN_DATA = {
   monthlyRoutine: {
     yektanetPayments: [
       { requestedAt: '2026-10-28', amountToman: 400000000 },
-      { requestedAt: '2026-11-03', amountToman: 360000000 }
+      { requestedAt: '2026-11-03', amountToman: 360000000, purpose: 'پرداخت پارت ۲ TGJU از طریق پنل یکتانت' }
     ],
     tapsellBalanceToman: 331738541,
     najva: {

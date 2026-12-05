@@ -597,8 +597,8 @@ function yektanetPaymentSummary(payments) {
   const number = new Intl.NumberFormat('fa-IR');
   const date = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Tehran' });
   const total = payments.reduce((sum, payment) => sum + payment.amountToman, 0);
-  const items = payments.map(({ requestedAt, amountToman }) =>
-    `${number.format(amountToman)} تومان (درخواست ${date.format(new Date(requestedAt + 'T12:00:00Z'))})`
+  const items = payments.map(({ requestedAt, amountToman, purpose }) =>
+    `${number.format(amountToman)} تومان (درخواست ${date.format(new Date(requestedAt + 'T12:00:00Z'))}${purpose ? '، ' + purpose : ''})`
   );
   return `شارژهای پرداخت‌شده و تأییدشدهٔ پنل یکتانت | ${items.join('، ')} | جمع پرداخت ${number.format(total)} تومان`;
 }
