@@ -19,6 +19,13 @@ const CAMPAIGN_DATA = {
     engagedUsers: 4584,
     signups: 2549,
     weeklySiteSignups: 4332,
+    chavoshPerformance: {
+      balanceToman: 499080000,
+      periods: [
+        { label: '۱ تا ۶ آذر', signups: 581, costToman: 29050000 },
+        { label: '۷ آذر', signups: 22, costToman: 1320000 }
+      ]
+    },
     reachPageDetails: {
       // Page, bundle, status, publication time, followers, impressions, engagements,
       // link clicks, sticker taps, engagement rate, base fee, managed fee, and CPM.

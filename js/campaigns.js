@@ -367,7 +367,13 @@ window.openBlackFridayReport = function(campaignId = '') {
   const yektanetTotals = Object.fromEntries(['cost', 'clicks', 'sessions', 'landingSessions', 'leads'].map(key => [
     key, yektanet.reduce((sum, campaign) => sum + campaign[key], 0)
   ]));
+  const chavosh = blackFriday.chavoshPerformance;
+  const chavoshTotal = chavosh.periods.reduce((total, period) => ({
+    signups: total.signups + period.signups,
+    costToman: total.costToman + period.costToman
+  }), { signups: 0, costToman: 0 });
   const channelPerformance = [
+    { name: 'چاوش (۱ تا ۷ آذر)', ...chavoshTotal, balance: chavosh.balanceToman, balanceLabel: 'اعتبار طبق گزارش چاوش' },
     { name: 'یکتانت', costToman: yektanetTotals.cost, balance: yektanetBalanceToman, balanceLabel: 'موجودی پنل', clicks: yektanetTotals.clicks, sessions: yektanetTotals.sessions, events: yektanetTotals.landingSessions, leads: yektanetTotals.leads },
     { name: 'تبلیغات تپسل', ...ads, balance: monthlyRoutine.tapsellBalanceToman, balanceLabel: 'موجودی پنل' },
     ...blackFriday.smsPerformance.map(sms => ({
@@ -397,6 +403,13 @@ window.openBlackFridayReport = function(campaignId = '') {
     </tr>
   `).join('');
   const channelCostPer = (cost, count) => formatTrafficCount(cost != null && count > 0 ? Math.round(cost / count) : null);
+  const chavoshRow = ({ label, signups, costToman }) => `
+    <tr><th scope="row">${label}</th><td>${smsNumber.format(signups)}</td><td>${smsNumber.format(costToman)}</td><td>${channelCostPer(costToman, signups)}</td></tr>
+  `;
+  $id('black-friday-chavosh-periods').innerHTML = chavosh.periods.map(chavoshRow).join('');
+  $id('black-friday-chavosh-total').innerHTML = chavoshRow({ label: 'مجموع', ...chavoshTotal }) + `
+    <tr><th scope="row">اعتبار باقی‌مانده (تومان)</th><td colspan="3">${smsNumber.format(chavosh.balanceToman)}</td></tr>
+  `;
   $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, costNote, balance, balanceLabel, smsSent, clicks, signups, events, sessions, leads }) => `
     <tr>
       <th scope="row">${name}</th>
