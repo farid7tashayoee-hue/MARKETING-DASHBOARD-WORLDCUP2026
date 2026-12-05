@@ -542,6 +542,7 @@ const CAMPAIGN_DATA = {
       startDate: "2026-11-23",
       startDateFa: "۲ آذر ۱۴۰۵",
       endDateFa: "۱۶ آذر ۱۴۰۵",
+      monthlyPlacementViews: 75000000,
       status: "started",
       statusLabel: "اکران شد"
     },

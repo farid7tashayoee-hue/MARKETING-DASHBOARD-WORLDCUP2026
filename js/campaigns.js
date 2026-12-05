@@ -797,6 +797,7 @@ function renderChannelTable() {
     const tgjuLaunch = $id('routine-tgju-launch');
     tgjuLaunch.hidden = routineMonth !== 'all' && routineMonth !== launchMonth.key;
     tgjuLaunch.textContent = `${tgju.label} | ${tgju.statusLabel} در ${tgju.startDateFa} | مبلغ جایگاه جدید ${new Intl.NumberFormat('fa-IR').format(tgju.paidToman)} تومان | پایان اکران ${tgju.endDateFa}`;
+    tgjuLaunch.textContent += ` | بازدید ماهانهٔ جایگاه ${new Intl.NumberFormat('fa-IR').format(tgju.monthlyPlacementViews)}`;
     const chavoshPayment = $id('routine-chavosh-payment');
     const shownYektanetPayments = yektanetPayments.filter(payment =>
       routineMonth === 'all' || routineMonthInfo(payment.requestedAt).key === routineMonth
