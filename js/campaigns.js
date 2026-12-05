@@ -363,11 +363,11 @@ window.openBlackFridayReport = function(campaignId = '') {
   $id('black-friday-channel-total').innerHTML = trafficRow(total);
   const formatTrafficCount = count => count == null ? '—' : smsNumber.format(count);
   const ads = blackFriday.tapsellAds;
-  const yektanetTotals = Object.fromEntries(['cost', 'clicks', 'sessions', 'landingSessions'].map(key => [
+  const yektanetTotals = Object.fromEntries(['cost', 'clicks', 'sessions', 'landingSessions', 'leads'].map(key => [
     key, yektanet.reduce((sum, campaign) => sum + campaign[key], 0)
   ]));
   const channelPerformance = [
-    { name: 'یکتانت', costToman: yektanetTotals.cost, balance: yektanetBalanceToman, balanceLabel: 'موجودی پنل', clicks: yektanetTotals.clicks, sessions: yektanetTotals.sessions, events: yektanetTotals.landingSessions },
+    { name: 'یکتانت', costToman: yektanetTotals.cost, balance: yektanetBalanceToman, balanceLabel: 'موجودی پنل', clicks: yektanetTotals.clicks, sessions: yektanetTotals.sessions, events: yektanetTotals.landingSessions, leads: yektanetTotals.leads },
     { name: 'تبلیغات تپسل', ...ads, balance: monthlyRoutine.tapsellBalanceToman, balanceLabel: 'موجودی پنل' },
     ...blackFriday.smsPerformance.map(sms => ({
       ...sms,
@@ -384,22 +384,26 @@ window.openBlackFridayReport = function(campaignId = '') {
     { name: 'استوری minikaren', clicks: story.linkClicks, costToman: story.costToman },
     ...blackFriday.otherInfluencerCosts
   ];
-  $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, costNote, balance, balanceLabel, smsSent, clicks, signups, events, sessions }) => `
+  const channelCostPer = (cost, count) => formatTrafficCount(cost != null && count > 0 ? Math.round(cost / count) : null);
+  $id('black-friday-channel-performance').innerHTML = channelPerformance.map(({ name, costToman, costNote, balance, balanceLabel, smsSent, clicks, signups, events, sessions, leads }) => `
     <tr>
       <th scope="row">${name}</th>
       <td>${formatTrafficCount(costToman)}${costNote ? `<br><small>${costNote}</small>` : ''}</td>
       <td>${formatTrafficCount(balance)}${balanceLabel ? `<br><small>${balanceLabel}</small>` : ''}</td>
       <td>${formatTrafficCount(smsSent)}</td>
       <td>${formatTrafficCount(clicks)}</td>
-      <td>${formatTrafficCount(costToman != null && clicks > 0 ? Math.round(costToman / clicks) : null)}</td>
+      <td>${channelCostPer(costToman, clicks)}</td>
       <td>${formatTrafficCount(signups)}</td>
       <td>${formatTrafficCount(events)}</td>
       <td>${formatTrafficCount(sessions)}</td>
+      <td>${channelCostPer(costToman, sessions)}</td>
+      <td>${channelCostPer(costToman, signups)}</td>
+      <td>${channelCostPer(costToman, leads)}</td>
     </tr>
   `).join('');
   const totalChannelSpend = channelPerformance.reduce((total, channel) => total + (channel.costToman ?? 0), 0);
   $id('black-friday-channel-spend-total').innerHTML = `
-    <tr><th scope="row">جمع هزینهٔ ثبت‌شده</th><td>${smsNumber.format(totalChannelSpend)}</td><td colspan="7"></td></tr>
+    <tr><th scope="row">جمع هزینهٔ ثبت‌شده</th><td>${smsNumber.format(totalChannelSpend)}</td><td colspan="10"></td></tr>
   `;
   const adsMetrics = [
     ['نمایش', ads.impressions],
