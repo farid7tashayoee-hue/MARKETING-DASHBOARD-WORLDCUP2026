@@ -525,6 +525,7 @@ const CAMPAIGN_DATA = {
 
   /* ---- گزارش صباویژن — روتین ماهانه ---- */
   monthlyRoutine: {
+    snappAd: { startDate: '2026-12-12', startDateFa: '۲۱ آذر ۱۴۰۵' },
     yektanetPayments: [
       { requestedAt: '2026-10-28', amountToman: 400000000, purpose: 'منبع تأمین هزینهٔ تبلیغات بلک‌فرایدی یکتانت' },
       { requestedAt: '2026-11-03', amountToman: 360000000, purpose: 'پرداخت پارت ۲ TGJU از طریق پنل یکتانت' }

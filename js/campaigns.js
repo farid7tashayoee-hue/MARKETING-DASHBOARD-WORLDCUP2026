@@ -806,6 +806,9 @@ function renderChannelTable() {
     const tgju = window.CAMPAIGN_DATA.monthlyRoutine.tgju;
     const launchMonth = routineMonthInfo(tgju.startDate);
     months.set(launchMonth.key, launchMonth.label);
+    const snappAd = window.CAMPAIGN_DATA.monthlyRoutine.snappAd;
+    const snappMonth = routineMonthInfo(snappAd.startDate);
+    months.set(snappMonth.key, snappMonth.label);
     const chavosh = window.CAMPAIGN_DATA.monthlyRoutine.chavosh;
     const paymentMonth = routineMonthInfo(chavosh.paymentDate);
     months.set(paymentMonth.key, paymentMonth.label);
@@ -818,6 +821,9 @@ function renderChannelTable() {
     const keys = [...months.keys()].sort().reverse();
     $id('routine-month').innerHTML = '<option value="all">همه ماه‌ها</option>' + keys.map(key => `<option value="${key}">${months.get(key)}</option>`).join('');
     $id('routine-month').value = routineMonth;
+    const snappLaunch = $id('routine-snapp-launch');
+    snappLaunch.hidden = routineMonth !== 'all' && routineMonth !== snappMonth.key;
+    snappLaunch.textContent = `شروع برنامه‌ریزی‌شدهٔ تبلیغ اسنپ در ${snappAd.startDateFa}`;
     const tgjuLaunch = $id('routine-tgju-launch');
     tgjuLaunch.hidden = routineMonth !== 'all' && routineMonth !== launchMonth.key;
     tgjuLaunch.textContent = `${tgju.label} | ${tgju.statusLabel} در ${tgju.startDateFa} | مبلغ جایگاه جدید ${new Intl.NumberFormat('fa-IR').format(tgju.paidToman)} تومان | پایان اکران ${tgju.endDateFa}`;
