@@ -482,6 +482,7 @@ const CAMPAIGN_DATA = {
       ]
     },
     reachPages: {
+      budgetToman: 100000000,
       pages: 88,
       uniqueImpressions: 1100000,
       signups: 83,

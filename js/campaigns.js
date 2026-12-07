@@ -342,6 +342,8 @@ window.openBlackFridayReport = function(campaignId = '') {
     ['نمایش یکتا', reach.uniqueImpressions],
     ['ثبت‌نام', reach.signups],
     ['هزینه کل (تومان)', reach.costToman],
+    ['بودجهٔ ریچ‌پیج‌ها (تومان)', reach.budgetToman],
+    ['ماندهٔ بودجه بر مبنای تعرفهٔ پایه (تومان)', reach.budgetToman - reach.costToman],
     ['هزینه هر ثبت‌نام (تومان)<br><bdi dir="ltr">Cost per Registration (CPR)</bdi>', reach.signups ? Math.round(reach.costToman / reach.signups) : null]
   ];
   $id('black-friday-reach-pages').innerHTML = reachMetrics.map(([label, value]) => `
@@ -386,7 +388,7 @@ window.openBlackFridayReport = function(campaignId = '') {
       balance: smsBalances[sms.provider],
       balanceLabel: sms.provider === 'نجوا' ? 'مانده نجوا' : 'مانده بودجه پیامک'
     })),
-    { name: 'ریچ‌پیج‌های اینستاگرام', ...reach },
+    { name: 'ریچ‌پیج‌های اینستاگرام', ...reach, balance: reach.budgetToman - reach.costToman, balanceLabel: 'مانده بر مبنای تعرفهٔ پایه' },
     { name: 'ریل فردین', costToman: blackFriday.influencerSheet.find(entry => entry.handle === 'fardin.karash')?.costToman },
     { name: 'استوری minikaren', clicks: story.linkClicks, costToman: story.costToman },
     ...blackFriday.influencerSheet.filter(entry => !entry.existingChannel).map(({ handle, costToman, clicks }) => ({
