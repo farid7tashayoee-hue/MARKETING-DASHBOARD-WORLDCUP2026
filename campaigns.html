@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <link rel="stylesheet" href="css/campaigns.css?v=8" />
+  <link rel="stylesheet" href="css/campaigns.css?v=9" />
 </head>
 <body>
 
@@ -405,8 +405,17 @@
         <div class="list-title">کمپین‌ها</div>
       </div>
     </div>
-    <details id="expo-report" class="camp-card" style="margin-bottom:20px;scroll-margin-top:100px">
-      <summary style="cursor:pointer">نمایشگاه – پارت اول · ۲۰ تا ۲۷ آذر ۱۴۰۵ · ۱۱ فعالیت تکمیل‌شده</summary>
+    <div id="campaign-grid"></div>
+  </div>
+
+  <article id="expo-report" class="page" hidden>
+    <header>
+      <button class="btn-outline" onclick="backToList()">بازگشت به کمپین‌ها</button>
+      <h1>نمایشگاه – پارت اول</h1>
+      <p>۲۰ تا ۲۷ آذر ۱۴۰۵ · ۱۱ فعالیت تکمیل‌شده</p>
+    </header>
+
+    <section>
       <h2 class="sec-title">آمار فرم‌های نمایشگاه</h2>
       <div class="report-kpis">
         <div class="kpi-card">
@@ -423,6 +432,8 @@
         </div>
       </div>
       <p class="form-hint">هر شماره و هر کد ملی فقط یک‌بار شمرده شده است. از میان کاربران جدید، هیچ‌کس حساب مشتری جدید ایجاد نکرده است.</p>
+    </section>
+    <section>
       <h2 class="sec-title">ساعات شلوغ ثبت فرم‌ها به وقت تهران</h2>
       <p>بیشترین ثبت فرم در ساعت‌های ۱۸ و ۱۹ بوده است.</p>
       <div class="hourly-forms" role="img" aria-label="توزیع نسبی فرم‌ها از ساعت صفر تا ۲۳ به وقت تهران، با دو اوج در ساعت‌های ۱۸ و ۱۹ و اوج بعدی در ساعت ۱۵">
@@ -452,7 +463,9 @@
         <div><span style="height:45px;--returning:6px"></span>۲۳</div>
       </div>
       <p class="form-hint"><span style="color:#00bd88">●</span> کاربر جدید &nbsp; <span style="color:#00a6f5">●</span> مشتری قبلی</p>
-      <p class="form-hint">ارتفاع ستون‌ها و سهم هر گروه از روی تصویر تخمین زده شده‌اند. تعداد دقیق فرم‌های هر ساعت در تصویر مشخص نیست.</p>
+      <p class="form-hint">آبی برای مشتریان قبلی و سبز برای کاربران جدید است. ارتفاع ستون‌ها و سهم هر گروه از روی تصویر تخمین زده شده‌اند. تعداد دقیق فرم‌های هر ساعت در تصویر مشخص نیست.</p>
+    </section>
+    <section>
       <h2 class="sec-title">۱۰ شهر اول از ۱۱۲ شهر</h2>
       <p class="form-hint">این ۱۰ شهر با ۱٬۱۶۶ فرم، ۷۸٫۶٪ از کل فرم‌ها را به خود اختصاص داده‌اند.</p>
       <div class="table-wrap">
@@ -472,6 +485,7 @@
           </tbody>
         </table>
       </div>
+    </section>
       <section aria-labelledby="expo-ga4">
         <h2 class="sec-title" id="expo-ga4">عملکرد دیجیتال نمایشگاه در GA4</h2>
         <p>آمار کل سایت در زمان نمایشگاه (۲۰ تا ۲۷ آذر ۱۴۰۵) در مقایسه با ۸ روز قبل (۱۲ تا ۱۹ آذر)</p>
@@ -479,13 +493,13 @@
           <div class="kpi-card">
             <div class="kpi-lbl">کل نشست‌های مستقیم در زمان نمایشگاه</div>
             <div class="kpi-val">۴۶٬۹۱۶</div>
-            <div>۸ روز قبل از نمایشگاه‌ ۲۲٬۳۹۷ نشست</div>
+            <div>دوره قبل · ۲۲٬۳۹۷ نشست</div>
             <div>۲۴٬۵۱۹ نشست بیشتر</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-lbl">کل کاربران جدید در زمان نمایشگاه</div>
             <div class="kpi-val">۶۰٬۴۹۵</div>
-            <div>۸ روز قبل از نمایشگاه‌ ۴۴٬۹۹۱ کاربر جدید</div>
+            <div>دوره قبل · ۴۴٬۹۹۱ کاربر جدید</div>
             <div>۱۵٬۵۰۴ کاربر جدید بیشتر</div>
           </div>
         </div>
@@ -496,7 +510,8 @@
         <p>در این ۲۱ روز، تعداد کاربران <strong>۳۳٬۸۱۰ نفر (۲۸٫۱٪)</strong> افزایش یافت. میانگین رشد خالص روزانه ۱٬۶۱۰ نفر بود.</p>
         <p class="form-hint">این آمار کل اکسیراز را پوشش می‌دهد. بازهٔ اینترک طولانی‌تر از دورهٔ نمایشگاه است و سهم نمایشگاه از این رشد مشخص نیست.</p>
       </section>
-      <h2 class="sec-title">جمع بودجهٔ جدید ۶ ردیف · ۲٬۴۷۳٬۰۰۰٬۰۰۰ تومان</h2>
+    <section>
+      <h2 class="sec-title">بودجهٔ جدید ۶ فعالیت · ۲٬۴۷۳٬۰۰۰٬۰۰۰ تومان</h2>
       <p class="form-hint">بودجه و فرم‌ها مربوط به کل پارت اول هستند. مقایسهٔ ۸ روزه فقط برای آمار GA4 است.</p>
       <div class="table-wrap">
         <table>
@@ -517,9 +532,8 @@
         </table>
       </div>
       <p class="form-hint">نشان و تپسل از اعتبار قبلی استفاده کردند و پرداخت جدیدی نداشتند. بودجهٔ سه فعالیت اکسیراز ثبت نشده و در جمع نیامده است.</p>
-    </details>
-    <div id="campaign-grid"></div>
-  </div>
+    </section>
+  </article>
 
   <section id="view-black-friday" class="page" hidden aria-labelledby="black-friday-title">
     <div class="detail-header">
@@ -923,7 +937,7 @@
 </div><!-- /app -->
 
 <script src="js/data.js?v=55"></script>
-<script src="js/campaigns.js?v=71"></script>
+<script src="js/campaigns.js?v=72"></script>
 
 </body>
 </html>

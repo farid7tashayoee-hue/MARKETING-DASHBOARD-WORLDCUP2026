@@ -214,6 +214,7 @@ async function maybeSeedLiga24() {
 
 // ============ View Switching ============
 function showView(v) {
+  $id('expo-report').hidden = v !== 'expo';
   state.view = v;
   $id('view-list').style.display   = v === 'list'   ? '' : 'none';
   $id('view-detail').style.display = v === 'detail' ? '' : 'none';
@@ -722,11 +723,9 @@ function renderList() {
 window.selectCampaign = async function(id) {
   if (id === 'expo-1405-part1') {
     state.active = null;
-    showView('list');
+    showView('expo');
     $id('campaign-selector').value = id;
-    const report = $id('expo-report');
-    report.open = true;
-    report.scrollIntoView({ block: 'start' });
+    window.scrollTo(0, 0);
     return;
   }
   state.active = state.campaigns.find(c => c.id === id);

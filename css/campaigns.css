@@ -445,3 +445,53 @@ body {
   .detail-header { flex-direction:column; align-items:flex-start; }
   #kpi-cards, #game-cards { grid-template-columns:repeat(2,1fr); }
 }
+
+/* Exhibition report */
+#expo-report:not([hidden]) {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  line-height:1.9;
+}
+#expo-report > * { grid-column:1/-1; min-width:0 }
+#expo-report header button { float:left }
+#expo-report h1 { font-size:1.55rem }
+#expo-report section {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:clamp(14px,2vw,28px);
+}
+#expo-report .sec-title { margin-bottom:12px; border-right:3px solid var(--gold); padding-right:12px }
+#expo-report p, #expo-report .kpi-lbl { color:#cbc9d3; font-size:.9rem; margin:6px 0 }
+#expo-report .form-hint { color:#b3b2bf; font-size:.83rem; margin:12px 0 0 }
+#expo-report .report-kpis { grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); margin:16px 0 0 }
+#expo-report .kpi-val { font-size:1.8rem }
+#expo-report [aria-labelledby] .kpi-card > :last-child, #expo-report strong { color:#60dfbf }
+#expo-report .table-wrap { margin-top:16px }
+#expo-report table { width:100%; border-collapse:collapse; text-align:right; font-size:.9rem }
+#expo-report :is(th,td) { text-align:right; padding:12px 16px; white-space:nowrap; unicode-bidi:isolate }
+#expo-report th { background:var(--surface2); color:var(--gold) }
+#expo-report td { border-top:1px solid #ffffff12 }
+#expo-report tbody tr:nth-child(even) { background:#ffffff04 }
+#expo-report tbody tr:hover { background:#ffffff09 }
+#expo-report td[dir=auto] { white-space:normal; min-width:180px }
+#expo-report td:nth-child(4):last-child { width:38% }
+#expo-report td div { margin-top:4px }
+#expo-report .hourly-forms { gap:3px; grid-template-columns:repeat(24,minmax(20px,1fr)) }
+@media(min-width:1100px) {
+  #expo-report section[aria-labelledby] { grid-column:span 1 }
+}
+@media(max-width:700px) {
+  #expo-report header button { float:none; margin-bottom:12px }
+  #expo-report :is(th,td) { padding:9px 7px; font-size:.8rem }
+  #expo-report section:last-child :is(table,tbody) { display:block }
+  #expo-report section:last-child thead { display:none }
+  #expo-report section:last-child tr { display:grid; grid-template-columns:1fr 1fr; padding:10px; border-bottom:1px solid var(--border) }
+  #expo-report section:last-child td { border:0; padding:4px; white-space:normal; overflow-wrap:anywhere }
+  #expo-report section:last-child :is(td:nth-child(3),td:last-child) { grid-column:1/-1 }
+  #expo-report section:last-child td:first-child { color:var(--gold); font-weight:bold }
+  #expo-report section:last-child td:nth-child(4)::before { content:"\634\631\648\639  " }
+  #expo-report section:last-child td:nth-child(5)::before { content:"\67E\627\6CC\627\646  " }
+  #expo-report section:last-child td:last-child::before { content:"\628\648\62F\62C\647  (\62A\648\645\627\646)  " }
+}
