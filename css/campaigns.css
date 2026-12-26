@@ -160,6 +160,7 @@ body {
   color:var(--text); font-family:'Vazirmatn',sans-serif; font-size:.9rem;
   cursor:pointer; min-width:200px;
 }
+#campaign-selector option { background:var(--surface); color:var(--text); }
 #campaign-selector:focus { outline:none; border-color:var(--gold); }
 
 .btn-gold {
@@ -189,6 +190,24 @@ body {
 
 #campaign-grid {
   display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:var(--gap);
+}
+
+.hourly-forms {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(24px, 1fr));
+  gap: 5px;
+  overflow-x: auto;
+  align-items: end;
+  direction: rtl;
+  text-align: center;
+  font-size: .8rem;
+  padding: 14px 0;
+}
+.hourly-forms span {
+  display: block;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background: linear-gradient(#00a6f5 var(--returning), #00bd88 var(--returning));
 }
 
 .camp-card {

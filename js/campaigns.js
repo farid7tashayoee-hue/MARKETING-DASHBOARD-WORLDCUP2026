@@ -717,6 +717,15 @@ function renderList() {
 
 // ============ Render: Campaign Detail ============
 window.selectCampaign = async function(id) {
+  if (id === 'expo-1405-part1') {
+    state.active = null;
+    showView('list');
+    $id('campaign-selector').value = id;
+    const report = $id('expo-report');
+    report.open = true;
+    report.scrollIntoView({ block: 'start' });
+    return;
+  }
   state.active = state.campaigns.find(c => c.id === id);
   if (!state.active) return;
 
@@ -1184,6 +1193,7 @@ function updateSelector() {
   const sel = $id('campaign-selector');
   const cur = state.active ? state.active.id : '';
   sel.innerHTML = '<option value="">— انتخاب کمپین —</option>' +
+    '<option value="expo-1405-part1">نمایشگاه – پارت اول (آذر ۱۴۰۵)</option>' +
     state.campaigns.map(c => `<option value="${c.id}"${c.id === cur ? ' selected' : ''}>${c.name}</option>`).join('');
 }
 
@@ -1414,10 +1424,8 @@ async function init() {
     updateSelector();
     renderList();
 
-    if (state.campaigns.length === 1) {
-      await selectCampaign(state.campaigns[0].id);
-    }
   } catch(err) {
+    updateSelector();
     console.error(err);
     const isSetup = err.message.includes('404') || err.message.includes('42P01') || err.message.includes('relation');
     const msg = isSetup
