@@ -689,10 +689,6 @@ function switchTab(name) {
 function renderList() {
   showView('list');
   const grid = $id('campaign-grid');
-  if (!state.campaigns.length) {
-    grid.innerHTML = '<div class="empty-state"><p>هنوز کمپینی ثبت نشده</p><p style="font-size:.85rem;opacity:.5">با دکمه «+ کمپین جدید» شروع کنید</p></div>';
-    return;
-  }
   grid.innerHTML = state.campaigns.map(c => {
     const k = state.allKpis[c.id] || {};
     const days = c.start_date && c.end_date
@@ -712,7 +708,14 @@ function renderList() {
         <span class="camp-card-arrow">مشاهده ←</span>
       </div>
     </div>`;
-  }).join('');
+  }).join('') + `
+    <button type="button" class="camp-card" style="font:inherit;text-align:start" onclick="selectCampaign('expo-1405-part1')">
+      <span class="camp-card-badge">2026-12</span>
+      <span class="camp-card-name">نمایشگاه – پارت اول</span>
+      <span class="camp-card-desc">۲۰ تا ۲۷ آذر ۱۴۰۵</span>
+      <span class="camp-card-stats"><span>📅 ۸ روز</span><span>۱۱ فعالیت تکمیل‌شده</span></span>
+      <span class="camp-card-footer"><span></span><span class="camp-card-arrow">مشاهده ←</span></span>
+    </button>`;
 }
 
 // ============ Render: Campaign Detail ============
